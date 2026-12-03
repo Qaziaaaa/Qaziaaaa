@@ -28,7 +28,7 @@
 
 <p align="center">
 
-Team Lead & Full-Stack Engineer @ <b>Saylani Tech Labs</b> building MERN & Next.js web applications with AI integrated where it solves real problems. 25+ applications shipped — e-commerce, management systems, social platforms, and AI-powered products.
+Team Lead & Full-Stack Engineer @ <b>Saylani Tech Labs</b> building MERN & Next.js web applications with AI integration where it solves real problems. 25+ applications shipped — e-commerce, management systems, social platforms, and AI-powered products.
 
 <br>
 
