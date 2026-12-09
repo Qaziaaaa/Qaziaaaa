@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="190" viewBox="0 0 920 190" role="img" aria-labelledby="title desc">
+  <title id="title">Core Focus: Web Engineering and Agentic AI Systems</title>
+  <desc id="desc">Two animated cards highlighting Web Engineering and Agentic AI Systems.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020617"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cyanBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.5" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="violetBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="0.5" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+      <animate attributeName="x1" values="-1;2" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;3" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#22D3EE" stroke-width="0.5" opacity="0.06"/>
+    </pattern>
+    <style>
+      .tag { font-family: 'Courier New', Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+      .heading { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #F8FAFC; }
+      .body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; fill: #94A3B8; }
+      .stack { font-family: 'Courier New', Consolas, monospace; font-size: 13px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Left Card: Web Engineering -->
+  <g transform="translate(8, 8)">
+    <rect width="440" height="174" rx="16" fill="url(#bg)"/>
+    <rect width="440" height="174" rx="16" fill="url(#grid)"/>
+    <rect width="440" height="174" rx="16" fill="url(#shimmer)"/>
+    <rect x="1" y="1" width="438" height="172" rx="15" fill="none" stroke="url(#cyanBorder)" stroke-width="1.8" opacity="0.75">
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="3.6s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="30" cy="34" r="5" fill="#22D3EE">
+      <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="44" y="38" class="tag" fill="#22D3EE">WEB ENGINEERING</text>
+    <text x="26" y="76" class="heading">Full-Stack Web Applications</text>
+    <text x="26" y="104" class="body">Designing &amp; shipping fast, scalable products</text>
+    <text x="26" y="124" class="body">from clean UI to production architecture.</text>
+    <rect x="26" y="138" width="388" height="1" fill="#1E293B"/>
+    <text x="26" y="156" class="stack" fill="#10B981">Next.js · React · TypeScript · MERN · PostgreSQL</text>
+  </g>
+
+  <!-- Right Card: Agentic AI Systems -->
+  <g transform="translate(472, 8)">
+    <rect width="440" height="174" rx="16" fill="url(#bg)"/>
+    <rect width="440" height="174" rx="16" fill="url(#grid)"/>
+    <rect width="440" height="174" rx="16" fill="url(#shimmer)"/>
+    <rect x="1" y="1" width="438" height="172" rx="15" fill="none" stroke="url(#violetBorder)" stroke-width="1.8" opacity="0.75">
+      <animate attributeName="opacity" values="0.95;0.45;0.95" dur="3.6s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="30" cy="34" r="5" fill="#A78BFA">
+      <animate attributeName="opacity" values="0.25;1;0.25" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="44" y="38" class="tag" fill="#A78BFA">AGENTIC AI SYSTEMS</text>
+    <text x="26" y="76" class="heading">Autonomous AI &amp; RAG Workflows</text>
+    <text x="26" y="104" class="body">Building multi-step AI agents, tool pipelines,</text>
+    <text x="26" y="124" class="body">and intelligent assistants that solve real tasks.</text>
+    <rect x="26" y="138" width="388" height="1" fill="#1E293B"/>
+    <text x="26" y="156" class="stack" fill="#38BDF8">LangGraph · LangChain · RAG · Groq · Gemini</text>
+  </g>
+</svg>
