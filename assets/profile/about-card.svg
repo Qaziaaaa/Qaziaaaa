@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="About Qazi Farhan Ahmad — Web and Agentic AI Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 356" width="1100" height="356" role="img" aria-label="About Qazi Farhan Ahmad — Web and Agentic AI Engineer">
   <defs>
     <linearGradient id="ab-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#020617"/>
       <stop offset="1" stop-color="#0F172A"/>
     </linearGradient>
-    <radialGradient id="ab-glow" cx="84%" cy="18%" r="65%">
-      <stop offset="0" stop-color="#7C3AED" stop-opacity="0.28"/>
+    <radialGradient id="ab-glow" cx="84%" cy="18%" r="68%">
+      <stop offset="0" stop-color="#818CF8" stop-opacity="0.24"/>
       <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.10"/>
       <stop offset="1" stop-color="#020617" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ab-border" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#22D3EE" stop-opacity="0.55"/>
-      <stop offset="0.5" stop-color="#7C3AED" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#10B981" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#818CF8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.2"/>
     </linearGradient>
     <pattern id="ab-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#22D3EE" stroke-width="0.5" opacity="0.06"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#22D3EE" stroke-width="0.5" opacity="0.055"/>
     </pattern>
   </defs>
   <style>
@@ -24,48 +24,46 @@
     .ab-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
   </style>
 
-  <rect width="1200" height="320" rx="20" fill="url(#ab-bg)"/>
-  <rect width="1200" height="320" rx="20" fill="url(#ab-grid)"/>
-  <rect width="1200" height="320" rx="20" fill="url(#ab-glow)"/>
-  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="url(#ab-border)" stroke-width="1.4"/>
+  <rect width="1100" height="356" rx="20" fill="url(#ab-bg)"/>
+  <rect width="1100" height="356" rx="20" fill="url(#ab-grid)"/>
+  <rect width="1100" height="356" rx="20" fill="url(#ab-glow)"/>
+  <rect x="1" y="1" width="1098" height="354" rx="19" fill="none" stroke="url(#ab-border)" stroke-width="1.5"/>
 
-  <!-- Left Column: Narrative -->
-  <g transform="translate(44, 44)">
-    <circle cx="6" cy="8" r="4.5" fill="#10B981">
+  <!-- Left Narrative -->
+  <g transform="translate(40, 42)">
+    <circle cx="7" cy="9" r="5" fill="#22D3EE">
       <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="20" y="12" class="ab-mono" font-size="11.5" letter-spacing="2.2" fill="#10B981">WEB &amp; AGENTIC AI ENGINEER · PESHAWAR, PAKISTAN</text>
+    <text x="22" y="14" class="ab-mono" font-size="13.5" letter-spacing="2.2" fill="#22D3EE">WEB &amp; AGENTIC AI ENGINEER · PESHAWAR</text>
 
-    <text x="0" y="56" class="ab-serif" font-size="28" fill="#F8FAFC">Engineering clean web platforms</text>
-    <text x="0" y="90" class="ab-serif" font-size="28" fill="#22D3EE" font-style="italic">&amp; autonomous agentic AI systems.</text>
+    <text x="0" y="64" class="ab-serif" font-size="33" fill="#F8FAFC">Engineering clean web platforms</text>
+    <text x="0" y="102" class="ab-serif" font-size="33" fill="#22D3EE" font-style="italic">&amp; autonomous agentic AI systems.</text>
 
-    <text x="0" y="134" class="ab-sans" font-size="15.5" fill="#CBD5E1">I think like a systems-minded web engineer — turning real requirements into</text>
-    <text x="0" y="158" class="ab-sans" font-size="15.5" fill="#CBD5E1">fast, reliable full-stack applications and multi-step AI agents that actually ship.</text>
-    <text x="0" y="190" class="ab-sans" font-size="15" fill="#94A3B8">Currently leading engineering teams at <tspan fill="#F8FAFC" font-weight="600">Saylani Tech Labs</tspan> &amp; <tspan fill="#F8FAFC" font-weight="600">Ads Results 24/7</tspan>,</text>
-    <text x="0" y="214" class="ab-sans" font-size="15" fill="#94A3B8">and pursuing <tspan fill="#F8FAFC" font-weight="600">BS Software Engineering</tspan> at the University of Peshawar.</text>
+    <text x="0" y="152" class="ab-sans" font-size="18" fill="#E2E8F0">I approach software with a web-engineering mindset — turning</text>
+    <text x="0" y="180" class="ab-sans" font-size="18" fill="#E2E8F0">real product ideas into fast full-stack apps and AI agents.</text>
+
+    <text x="0" y="224" class="ab-sans" font-size="16.5" fill="#94A3B8">Leading engineering teams at <tspan fill="#F8FAFC" font-weight="600">Saylani Tech Labs</tspan> &amp; <tspan fill="#F8FAFC" font-weight="600">Ads Results 24/7</tspan>,</text>
+    <text x="0" y="250" class="ab-sans" font-size="16.5" fill="#94A3B8">and pursuing <tspan fill="#F8FAFC" font-weight="600">BS Software Engineering</tspan> at University of Peshawar.</text>
   </g>
 
-  <!-- Vertical divider -->
-  <line x1="716" y1="36" x2="716" y2="284" stroke="#1E293B" stroke-width="1.2"/>
+  <line x1="654" y1="36" x2="654" y2="320" stroke="#1E293B" stroke-width="1.4"/>
 
-  <!-- Right Column: Two Focus Pillars -->
-  <g transform="translate(748, 36)">
-    <!-- Pillar 1 -->
-    <rect x="0" y="0" width="412" height="114" rx="14" fill="#0B1120" fill-opacity="0.82" stroke="#22D3EE" stroke-opacity="0.35"/>
-    <circle cx="22" cy="28" r="4" fill="#22D3EE">
+  <!-- Right Two Focus Pillars -->
+  <g transform="translate(684, 38)">
+    <rect x="0" y="0" width="380" height="128" rx="16" fill="#0B1120" fill-opacity="0.9" stroke="#22D3EE" stroke-opacity="0.4"/>
+    <circle cx="24" cy="30" r="4.5" fill="#22D3EE">
       <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <text x="36" y="32" class="ab-mono" font-size="11.5" letter-spacing="1.8" fill="#22D3EE">01 · WEB ENGINEERING</text>
-    <text x="20" y="62" class="ab-sans" font-size="16" font-weight="700" fill="#F8FAFC">Production Full-Stack Products</text>
-    <text x="20" y="86" class="ab-sans" font-size="13.5" fill="#94A3B8">Next.js · React · TypeScript · MERN · PostgreSQL</text>
+    <text x="38" y="35" class="ab-mono" font-size="13" letter-spacing="1.8" fill="#22D3EE">01 · WEB ENGINEERING</text>
+    <text x="22" y="70" class="ab-sans" font-size="19" font-weight="700" fill="#F8FAFC">Production Full-Stack Apps</text>
+    <text x="22" y="100" class="ab-sans" font-size="15" fill="#94A3B8">Next.js · React · TypeScript · MERN</text>
 
-    <!-- Pillar 2 -->
-    <rect x="0" y="132" width="412" height="114" rx="14" fill="#0B1120" fill-opacity="0.82" stroke="#A78BFA" stroke-opacity="0.4"/>
-    <circle cx="22" cy="160" r="4" fill="#A78BFA">
+    <rect x="0" y="150" width="380" height="128" rx="16" fill="#0B1120" fill-opacity="0.9" stroke="#818CF8" stroke-opacity="0.45"/>
+    <circle cx="24" cy="180" r="4.5" fill="#818CF8">
       <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <text x="36" y="164" class="ab-mono" font-size="11.5" letter-spacing="1.8" fill="#A78BFA">02 · AGENTIC AI SYSTEMS</text>
-    <text x="20" y="194" class="ab-sans" font-size="16" font-weight="700" fill="#F8FAFC">Autonomous Agents &amp; RAG Pipelines</text>
-    <text x="20" y="218" class="ab-sans" font-size="13.5" fill="#94A3B8">LangGraph · LangChain · Groq · Gemini · Tool Use</text>
+    <text x="38" y="185" class="ab-mono" font-size="13" letter-spacing="1.8" fill="#818CF8">02 · AGENTIC AI SYSTEMS</text>
+    <text x="22" y="220" class="ab-sans" font-size="19" font-weight="700" fill="#F8FAFC">Autonomous Agents &amp; RAG</text>
+    <text x="22" y="250" class="ab-sans" font-size="15" fill="#94A3B8">LangGraph · LangChain · Groq · Gemini</text>
   </g>
 </svg>

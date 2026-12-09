@@ -24,81 +24,57 @@
 
 <a href="https://cssuop.org"><img src="./assets/profile/project-css-uop.svg" width="100%" alt="CSS Society UOP Portal — Official Computing Students Society portal at University of Peshawar"></a>
 <p align="center">
-  <a href="https://cssuop.org"><img src="https://img.shields.io/badge/Live_Site-cssuop.org-155E75?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="CSS Society UOP Live Site"></a>
-  <a href="https://github.com/Qaziaaaa/css-website"><img src="https://img.shields.io/badge/Repository-css--website-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=F8FAFC&logo=github" alt="CSS Society UOP Repository"></a>
+  <a href="https://cssuop.org"><img src="https://img.shields.io/badge/Live_Site-cssuop.org-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="CSS Society UOP Live Site"></a>
+  <a href="https://github.com/Qaziaaaa/css-website"><img src="https://img.shields.io/badge/Repository-css--website-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=github" alt="CSS Society UOP Repository"></a>
 </p>
 
 <a href="https://rsg-pakistan.vercel.app"><img src="./assets/profile/project-rsg-pakistan.svg" width="100%" alt="RSG Pakistan — Full-scale TypeScript and Next.js web platform"></a>
 <p align="center">
-  <a href="https://rsg-pakistan.vercel.app"><img src="https://img.shields.io/badge/Live_Site-rsg--pakistan.vercel.app-155E75?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="RSG Pakistan Live Site"></a>
-  <a href="https://github.com/Qaziaaaa/Rsg-Pakistan"><img src="https://img.shields.io/badge/Repository-Rsg--Pakistan-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=F8FAFC&logo=github" alt="RSG Pakistan Repository"></a>
+  <a href="https://rsg-pakistan.vercel.app"><img src="https://img.shields.io/badge/Live_Site-rsg--pakistan.vercel.app-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="RSG Pakistan Live Site"></a>
+  <a href="https://github.com/Qaziaaaa/Rsg-Pakistan"><img src="https://img.shields.io/badge/Repository-Rsg--Pakistan-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=github" alt="RSG Pakistan Repository"></a>
 </p>
 
 <a href="https://medical-ai-saas.vercel.app"><img src="./assets/profile/project-medical-ai.svg" width="100%" alt="Medical AI SaaS — Healthcare management and AI diagnostic assistance"></a>
 <p align="center">
-  <a href="https://medical-ai-saas.vercel.app"><img src="https://img.shields.io/badge/Live_Site-medical--ai--saas.vercel.app-155E75?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="Medical AI SaaS Live Site"></a>
-  <a href="https://github.com/Qaziaaaa/medical-Ai-saas"><img src="https://img.shields.io/badge/Repository-medical--Ai--saas-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=F8FAFC&logo=github" alt="Medical AI SaaS Repository"></a>
+  <a href="https://medical-ai-saas.vercel.app"><img src="https://img.shields.io/badge/Live_Site-medical--ai--saas.vercel.app-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="Medical AI SaaS Live Site"></a>
+  <a href="https://github.com/Qaziaaaa/medical-Ai-saas"><img src="https://img.shields.io/badge/Repository-medical--Ai--saas-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=github" alt="Medical AI SaaS Repository"></a>
 </p>
 
 <a href="https://github.com/Qaziaaaa/ai-customer-support-assistant"><img src="./assets/profile/project-support-agent.svg" width="100%" alt="AI Customer Support Agent — LangGraph, LangChain, LangSmith and Streamlit"></a>
 <p align="center">
-  <a href="https://github.com/Qaziaaaa/ai-customer-support-assistant"><img src="https://img.shields.io/badge/Repository-ai--customer--support--assistant-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=F8FAFC&logo=github" alt="AI Customer Support Agent Repository"></a>
+  <a href="https://github.com/Qaziaaaa/ai-customer-support-assistant"><img src="https://img.shields.io/badge/Repository-ai--customer--support--assistant-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=github" alt="AI Customer Support Agent Repository"></a>
 </p>
 
 <a href="https://github.com/Qaziaaaa/pakistan-policy-impact-analyst"><img src="./assets/profile/project-policy-analyst.svg" width="100%" alt="Pakistan Policy Impact Analyst — Agentic AI policy analytics system"></a>
 <p align="center">
-  <a href="https://github.com/Qaziaaaa/pakistan-policy-impact-analyst"><img src="https://img.shields.io/badge/Repository-pakistan--policy--impact--analyst-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=F8FAFC&logo=github" alt="Pakistan Policy Impact Analyst Repository"></a>
+  <a href="https://github.com/Qaziaaaa/pakistan-policy-impact-analyst"><img src="https://img.shields.io/badge/Repository-pakistan--policy--impact--analyst-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=github" alt="Pakistan Policy Impact Analyst Repository"></a>
 </p>
 
 <a href="https://ai-project-planner-rho.vercel.app"><img src="./assets/profile/project-ai-planner.svg" width="100%" alt="AI Project Planner — Groq LLM and ReactFlow project roadmapping tool"></a>
 <p align="center">
-  <a href="https://ai-project-planner-rho.vercel.app"><img src="https://img.shields.io/badge/Live_Site-ai--project--planner-155E75?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="AI Project Planner Live Site"></a>
-  <a href="https://github.com/Qaziaaaa/AI-project-planner"><img src="https://img.shields.io/badge/Repository-AI--project--planner-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=F8FAFC&logo=github" alt="AI Project Planner Repository"></a>
+  <a href="https://ai-project-planner-rho.vercel.app"><img src="https://img.shields.io/badge/Live_Site-ai--project--planner-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="AI Project Planner Live Site"></a>
+  <a href="https://github.com/Qaziaaaa/AI-project-planner"><img src="https://img.shields.io/badge/Repository-AI--project--planner-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=github" alt="AI Project Planner Repository"></a>
 </p>
 
 <a href="https://nova-ecomm.vercel.app"><img src="./assets/profile/project-nova-ecommerce.svg" width="100%" alt="NOVA E-Commerce System — Full-stack MERN commerce with Stripe and OTP auth"></a>
 <p align="center">
-  <a href="https://nova-ecomm.vercel.app"><img src="https://img.shields.io/badge/Live_Site-nova--ecomm.vercel.app-155E75?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="NOVA E-Commerce Live Site"></a>
-  <a href="https://github.com/Qaziaaaa/ecommerce-system"><img src="https://img.shields.io/badge/Repository-ecommerce--system-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=F8FAFC&logo=github" alt="NOVA E-Commerce Repository"></a>
+  <a href="https://nova-ecomm.vercel.app"><img src="https://img.shields.io/badge/Live_Site-nova--ecomm.vercel.app-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="NOVA E-Commerce Live Site"></a>
+  <a href="https://github.com/Qaziaaaa/ecommerce-system"><img src="https://img.shields.io/badge/Repository-ecommerce--system-1E293B?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=github" alt="NOVA E-Commerce Repository"></a>
 </p>
 
-<details>
-<summary><b>More Shipped Projects</b></summary>
-
-<br>
-
-| Project | Summary | Stack | Links |
-|---|---|---|---|
-| **RAG-Chatbot** | Streaming AI document Q&A with Groq LLaMA & Jina embeddings | MERN · Groq · Jina AI | [Live](https://mydocchat.vercel.app) · [Source](https://github.com/Qaziaaaa/RAG-chatbot) |
-| **StudyFlow AI** | AI study planner with smart scheduling & progress tracking | TypeScript · MERN | [Live](https://studyflow-ai-three.vercel.app) · [Source](https://github.com/Qaziaaaa/StudyFLow-AI) |
-| **SMIT Bootcamp LMS** | Cohort dashboards, attendance & task management | MERN · React | [Live](https://smit-bootcamp-lms-seven.vercel.app) · [Source](https://github.com/Qaziaaaa/smit-bootcamp-lms) |
-| **Liquid Reveal** | Zero-dependency WebGL fluid ripple hero package | WebGL · JavaScript | [Live](https://liquid-reveal.vercel.app) · [Source](https://github.com/Qaziaaaa/liquid-reveal) |
-| **Social Media Platform** | Real-time feed, user profiles & Dockerized backend | TypeScript · Express · Docker | [Source](https://github.com/Qaziaaaa/Social-Media-platform) |
-| **Hotel Booking System** | Room management, dynamic pricing & role-based reservations | MERN · PostgreSQL | [Source](https://github.com/Qaziaaaa/Hotel-Booking-System) |
-| **Video Conferencing App** | P2P WebRTC video meetings with WebSocket signaling | JavaScript · WebRTC | [Source](https://github.com/Qaziaaaa/video-conferencing-app) |
-
-</details>
+<a href="https://qaziahmad.vercel.app/projects"><img src="./assets/profile/more-projects.svg" width="100%" alt="Additional shipped projects including RAG-Chatbot, StudyFlow AI, SMIT Bootcamp LMS, Liquid Reveal, Social Media Platform, and Hotel Booking System"></a>
+<p align="center">
+  <a href="https://qaziahmad.vercel.app/projects"><img src="https://img.shields.io/badge/Full_Project_Library-qaziahmad.vercel.app/projects-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=vercel" alt="Full Project Library"></a>
+</p>
 
 <img src="./assets/profile/title-toolkit.svg" width="100%" alt="03 Toolkit — The stack I build with.">
 <img src="./assets/profile/toolkit-grid.svg" width="100%" alt="Technology and Agentic AI Stack">
 
-<img src="./assets/profile/title-activity.svg" width="100%" alt="04 Activity — Shipping, every week.">
+<img src="./assets/profile/title-activity.svg" width="100%" alt="04 Commit Log — A year of building.">
+<img src="./assets/profile/contribution-snake.svg" width="100%" alt="Animated contribution snake over Qaziaaaa's real GitHub contributions: 1,600 contributions, 223 active days, 60 repositories, 60 pull requests">
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Qaziaaaa/Qaziaaaa/output/github-snake-dark.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Qaziaaaa/Qaziaaaa/output/github-snake.svg"/>
-    <img alt="Animated contribution snake" src="https://raw.githubusercontent.com/Qaziaaaa/Qaziaaaa/output/github-snake-dark.svg" width="100%"/>
-  </picture>
-</p>
-
-<p align="center">
-  <img width="49%" src="./assets/stats/journey.svg" alt="Developer journey timeline"/>
-  <img width="49%" src="./assets/stats/langs.svg" alt="Top languages donut chart"/>
-</p>
-
-<p align="center">
-  <img height="165" src="https://streak-stats.demolab.com?user=Qaziaaaa&theme=tokyonight&hide_border=true&background=0B1120&ring=22D3EE&fire=A78BFA&currStreakLabel=22D3EE" alt="GitHub streak stats"/>
+  <img src="https://github-readme-stats.vercel.app/api?username=Qaziaaaa&show_icons=true&hide_rank=true&hide_border=true&border_radius=16&bg_color=0B1120&title_color=22D3EE&text_color=CBD5E1&icon_color=818CF8&custom_title=GitHub%20at%20a%20glance" width="440" alt="GitHub stats at a glance for Qaziaaaa">
 </p>
 
 <img src="./assets/profile/title-experience.svg" width="100%" alt="05 Experience — Leadership and credentials.">
@@ -111,7 +87,6 @@
   <a href="https://www.linkedin.com/in/qazi-farhan-ahmad/"><img src="https://img.shields.io/badge/LinkedIn-qazi--farhan--ahmad-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=linkedin" alt="LinkedIn"></a>
   <a href="mailto:qazithekingston@gmail.com"><img src="https://img.shields.io/badge/Email-qazithekingston@gmail.com-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=gmail" alt="Email"></a>
   <a href="https://wa.me/923141935787"><img src="https://img.shields.io/badge/WhatsApp-Connect-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=whatsapp" alt="WhatsApp"></a>
-  <img src="https://komarev.com/ghpvc/?username=Qaziaaaa&style=for-the-badge&color=0E7490&labelColor=0B1120" alt="Profile views"/>
 </p>
 
 <a href="https://qaziahmad.vercel.app">
