@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate cohesive, high-clarity animated editorial SVG assets for Qaziaaaa's GitHub profile."""
+"""Generate cohesive, zero-overflow, high-clarity animated editorial SVGs for Qaziaaaa's GitHub profile."""
 
 import os
 import json
@@ -28,16 +28,29 @@ def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def est_width(text: str, font_size: float, family: str = "sans") -> float:
+    """Conservative text width estimator to guarantee zero box overflow."""
+    factor = {"mono": 0.63, "sans": 0.56, "sans-bold": 0.60, "serif": 0.54}.get(family, 0.58)
+    return len(text) * font_size * factor
+
+
+def assert_fits(label: str, text: str, font_size: float, max_width: float, family: str = "sans"):
+    w = est_width(text, font_size, family)
+    if w > max_width:
+        raise ValueError(f"OVERFLOW in {label}: '{text}' est_width={w:.1f}px > max={max_width:.1f}px")
+
+
 def write_svg(filename: str, content: str):
     path = os.path.join(OUT_DIR, filename)
-    ET.fromstring(content)  # Validate XML
+    ET.fromstring(content)  # Validate XML well-formedness
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
-    print(f"Generated {filename}")
+    print(f"Generated & verified {filename}")
 
 
 def make_title(filename: str, num: str, kicker: str, prefix: str, accent: str, right_label: str, uid: str):
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 124" width="1100" height="124" role="img" aria-label="{esc(num)} {esc(kicker)}: {esc(prefix)}{esc(accent)}">
+    assert_fits(filename, prefix + accent, 46, 980, "serif")
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 128" width="1100" height="128" role="img" aria-label="{esc(num)} {esc(kicker)}: {esc(prefix)}{esc(accent)}">
   <defs>
     <linearGradient id="{uid}-line" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="1072" y2="0">
       <stop offset="0" stop-color="{CYAN}"/>
@@ -71,13 +84,13 @@ def make_title(filename: str, num: str, kicker: str, prefix: str, accent: str, r
     <text class="{uid}-mono" x="28" y="32" font-size="14" letter-spacing="3" fill="{TEXT_MUTED}"><tspan fill="{CYAN}" font-weight="700">{esc(num)}</tspan>   {esc(kicker)}</text>
   </g>
   <g class="{uid}-in {uid}-d2">
-    <text class="{uid}-serif" x="26" y="88" font-size="48" font-weight="400" letter-spacing="-0.8" fill="{TEXT_MAIN}">{esc(prefix)}<tspan font-style="italic" fill="url(#{uid}-sheen)">{esc(accent)}</tspan></text>
+    <text class="{uid}-serif" x="26" y="90" font-size="46" font-weight="400" letter-spacing="-0.6" fill="{TEXT_MAIN}">{esc(prefix)}<tspan font-style="italic" fill="url(#{uid}-sheen)">{esc(accent)}</tspan></text>
   </g>
   <g class="{uid}-in {uid}-d3">
     <text class="{uid}-mono" x="1072" y="32" text-anchor="end" font-size="13" letter-spacing="2.4" fill="{TEXT_MUTED}">{esc(right_label)}</text>
   </g>
-  <path class="{uid}-draw" d="M28 110 H1072" stroke="url(#{uid}-line)" stroke-width="1.5"/>
-  <circle cx="28" cy="110" r="7.5" fill="url(#{uid}-pulse)" opacity="0">
+  <path class="{uid}-draw" d="M28 114 H1072" stroke="url(#{uid}-line)" stroke-width="1.5"/>
+  <circle cx="28" cy="114" r="7.5" fill="url(#{uid}-pulse)" opacity="0">
     <animate attributeName="cx" values="28;1072" dur="5.6s" begin="1.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1"/>
     <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.15;1" dur="5.6s" begin="1.6s" repeatCount="indefinite"/>
   </circle>
@@ -87,7 +100,17 @@ def make_title(filename: str, num: str, kicker: str, prefix: str, accent: str, r
 
 
 def make_about_card():
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 356" width="1100" height="356" role="img" aria-label="About Qazi Farhan Ahmad — Web and Agentic AI Engineer">
+    # Left column: x=44..616 (572px usable), Divider at x=644, Right column: x=676..1056 (380px)
+    l1 = "I approach software with a web-engineering mindset —"
+    l2 = "turning real ideas into fast full-stack apps & AI agents."
+    l3 = "Leading teams at Saylani Tech Labs & Ads Results 24/7."
+    l4 = "BS Software Engineering · University of Peshawar."
+    for s in (l1, l2):
+        assert_fits("about-card body", s, 17, 560, "sans")
+    for s in (l3, l4):
+        assert_fits("about-card meta", s, 15.5, 560, "sans")
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 384" width="1100" height="384" role="img" aria-label="About Qazi Farhan Ahmad — Web and Agentic AI Engineer">
   <defs>
     <linearGradient id="ab-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{BG_DARK}"/>
@@ -113,47 +136,47 @@ def make_about_card():
     .ab-serif {{ font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }}
   </style>
 
-  <rect width="1100" height="356" rx="20" fill="url(#ab-bg)"/>
-  <rect width="1100" height="356" rx="20" fill="url(#ab-grid)"/>
-  <rect width="1100" height="356" rx="20" fill="url(#ab-glow)"/>
-  <rect x="1" y="1" width="1098" height="354" rx="19" fill="none" stroke="url(#ab-border)" stroke-width="1.5"/>
+  <rect width="1100" height="384" rx="20" fill="url(#ab-bg)"/>
+  <rect width="1100" height="384" rx="20" fill="url(#ab-grid)"/>
+  <rect width="1100" height="384" rx="20" fill="url(#ab-glow)"/>
+  <rect x="1" y="1" width="1098" height="382" rx="19" fill="none" stroke="url(#ab-border)" stroke-width="1.5"/>
 
-  <!-- Left Narrative -->
-  <g transform="translate(40, 42)">
+  <!-- Left Narrative (x=44..616) -->
+  <g transform="translate(44, 46)">
     <circle cx="7" cy="9" r="5" fill="{CYAN}">
       <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
     <text x="22" y="14" class="ab-mono" font-size="13.5" letter-spacing="2.2" fill="{CYAN}">WEB &amp; AGENTIC AI ENGINEER · PESHAWAR</text>
 
-    <text x="0" y="64" class="ab-serif" font-size="33" fill="{TEXT_MAIN}">Engineering clean web platforms</text>
-    <text x="0" y="102" class="ab-serif" font-size="33" fill="{CYAN}" font-style="italic">&amp; autonomous agentic AI systems.</text>
+    <text x="0" y="68" class="ab-serif" font-size="32" fill="{TEXT_MAIN}">Engineering clean web platforms</text>
+    <text x="0" y="108" class="ab-serif" font-size="32" fill="{CYAN}" font-style="italic">&amp; autonomous agentic AI systems.</text>
 
-    <text x="0" y="152" class="ab-sans" font-size="18" fill="{TEXT_BODY}">I approach software with a web-engineering mindset — turning</text>
-    <text x="0" y="180" class="ab-sans" font-size="18" fill="{TEXT_BODY}">real product ideas into fast full-stack apps and AI agents.</text>
+    <text x="0" y="162" class="ab-sans" font-size="17" fill="{TEXT_BODY}">{esc(l1)}</text>
+    <text x="0" y="190" class="ab-sans" font-size="17" fill="{TEXT_BODY}">{esc(l2)}</text>
 
-    <text x="0" y="224" class="ab-sans" font-size="16.5" fill="{TEXT_MUTED}">Leading engineering teams at <tspan fill="{TEXT_MAIN}" font-weight="600">Saylani Tech Labs</tspan> &amp; <tspan fill="{TEXT_MAIN}" font-weight="600">Ads Results 24/7</tspan>,</text>
-    <text x="0" y="250" class="ab-sans" font-size="16.5" fill="{TEXT_MUTED}">and pursuing <tspan fill="{TEXT_MAIN}" font-weight="600">BS Software Engineering</tspan> at University of Peshawar.</text>
+    <text x="0" y="242" class="ab-sans" font-size="15.5" fill="{TEXT_MUTED}">Leading teams at <tspan fill="{TEXT_MAIN}" font-weight="600">Saylani Tech Labs</tspan> &amp; <tspan fill="{TEXT_MAIN}" font-weight="600">Ads Results 24/7</tspan>.</text>
+    <text x="0" y="270" class="ab-sans" font-size="15.5" fill="{TEXT_MUTED}"><tspan fill="{TEXT_MAIN}" font-weight="600">BS Software Engineering</tspan> · University of Peshawar.</text>
   </g>
 
-  <line x1="654" y1="36" x2="654" y2="320" stroke="{BORDER}" stroke-width="1.4"/>
+  <line x1="644" y1="38" x2="644" y2="346" stroke="{BORDER}" stroke-width="1.4"/>
 
-  <!-- Right Two Focus Pillars -->
-  <g transform="translate(684, 38)">
-    <rect x="0" y="0" width="380" height="128" rx="16" fill="{BG_MID}" fill-opacity="0.9" stroke="{CYAN}" stroke-opacity="0.4"/>
-    <circle cx="24" cy="30" r="4.5" fill="{CYAN}">
+  <!-- Right Focus Pillars (x=676..1056) -->
+  <g transform="translate(676, 44)">
+    <rect x="0" y="0" width="380" height="136" rx="16" fill="{BG_MID}" fill-opacity="0.92" stroke="{CYAN}" stroke-opacity="0.4"/>
+    <circle cx="24" cy="32" r="4.5" fill="{CYAN}">
       <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <text x="38" y="35" class="ab-mono" font-size="13" letter-spacing="1.8" fill="{CYAN}">01 · WEB ENGINEERING</text>
-    <text x="22" y="70" class="ab-sans" font-size="19" font-weight="700" fill="{TEXT_MAIN}">Production Full-Stack Apps</text>
-    <text x="22" y="100" class="ab-sans" font-size="15" fill="{TEXT_MUTED}">Next.js · React · TypeScript · MERN</text>
+    <text x="38" y="37" class="ab-mono" font-size="13" letter-spacing="1.8" fill="{CYAN}">01 · WEB ENGINEERING</text>
+    <text x="22" y="74" class="ab-sans" font-size="19" font-weight="700" fill="{TEXT_MAIN}">Production Full-Stack Apps</text>
+    <text x="22" y="106" class="ab-sans" font-size="15" fill="{TEXT_MUTED}">Next.js · React · TypeScript · MERN</text>
 
-    <rect x="0" y="150" width="380" height="128" rx="16" fill="{BG_MID}" fill-opacity="0.9" stroke="{INDIGO}" stroke-opacity="0.45"/>
-    <circle cx="24" cy="180" r="4.5" fill="{INDIGO}">
+    <rect x="0" y="160" width="380" height="136" rx="16" fill="{BG_MID}" fill-opacity="0.92" stroke="{INDIGO}" stroke-opacity="0.45"/>
+    <circle cx="24" cy="192" r="4.5" fill="{INDIGO}">
       <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <text x="38" y="185" class="ab-mono" font-size="13" letter-spacing="1.8" fill="{INDIGO}">02 · AGENTIC AI SYSTEMS</text>
-    <text x="22" y="220" class="ab-sans" font-size="19" font-weight="700" fill="{TEXT_MAIN}">Autonomous Agents &amp; RAG</text>
-    <text x="22" y="250" class="ab-sans" font-size="15" fill="{TEXT_MUTED}">LangGraph · LangChain · Groq · Gemini</text>
+    <text x="38" y="197" class="ab-mono" font-size="13" letter-spacing="1.8" fill="{INDIGO}">02 · AGENTIC AI SYSTEMS</text>
+    <text x="22" y="234" class="ab-sans" font-size="19" font-weight="700" fill="{TEXT_MAIN}">Autonomous Agents &amp; RAG</text>
+    <text x="22" y="266" class="ab-sans" font-size="15" fill="{TEXT_MUTED}">LangGraph · LangChain · Groq · Gemini</text>
   </g>
 </svg>
 """
@@ -174,91 +197,103 @@ def make_project_card(
     accent2: str,
     motif_type: str,
 ):
+    # Left content area: x=44..716 (672px). Right motif: x=756..1056 (300px). Gap: 40px.
+    assert_fits(f"{filename} title", title, 34, 668, "serif")
+    assert_fits(f"{filename} line1", line1, 16.5, 668, "sans")
+    assert_fits(f"{filename} line2", line2, 16.5, 668, "sans")
+
+    # 3 Highlight boxes: width=212, gap=18 => 3*212 + 2*18 = 672px
     hl_svg = []
     for i, (h_top, h_bot) in enumerate(highlights):
-        x = i * 226
+        assert_fits(f"{filename} hl_top[{i}]", h_top, 15, 184, "sans-bold")
+        assert_fits(f"{filename} hl_bot[{i}]", h_bot, 12, 184, "mono")
+        x = i * 230
         hl_svg.append(f"""
       <g transform="translate({x}, 0)">
-        <rect width="214" height="66" rx="12" fill="{BG_MID}" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.32"/>
-        <text x="16" y="28" class="{uid}-sans" font-size="16" font-weight="700" fill="{TEXT_MAIN}">{esc(h_top)}</text>
-        <text x="16" y="50" class="{uid}-mono" font-size="12.5" fill="{TEXT_MUTED}">{esc(h_bot)}</text>
+        <rect width="212" height="72" rx="12" fill="{BG_MID}" fill-opacity="0.94" stroke="{accent}" stroke-opacity="0.34"/>
+        <text x="15" y="30" class="{uid}-sans" font-size="15" font-weight="700" fill="{TEXT_MAIN}">{esc(h_top)}</text>
+        <text x="15" y="54" class="{uid}-mono" font-size="12" fill="{TEXT_MUTED}">{esc(h_bot)}</text>
       </g>""")
     hl_block = "".join(hl_svg)
 
+    # Stack pills (single clean row, guaranteed <= 672px)
     pill_svg = []
     px = 0
     for tag in tags:
-        w = max(78, int(len(tag) * 9.2 + 28))
+        w = max(84, int(est_width(tag, 13, "mono") + 30))
         pill_svg.append(
-            f'<rect x="{px}" y="0" width="{w}" height="30" rx="15" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-opacity="0.45"/>'
-            f'<text x="{px + w / 2:.1f}" y="20" text-anchor="middle" class="{uid}-mono" font-size="13" fill="{TEXT_BODY}">{esc(tag)}</text>'
+            f'<rect x="{px}" y="0" width="{w}" height="32" rx="16" fill="{accent}" fill-opacity="0.14" stroke="{accent}" stroke-opacity="0.45"/>'
+            f'<text x="{px + w / 2:.1f}" y="21" text-anchor="middle" class="{uid}-mono" font-size="13" fill="{TEXT_BODY}">{esc(tag)}</text>'
         )
         px += w + 10
+    if px - 10 > 672:
+        raise ValueError(f"OVERFLOW in {filename} pills: {px - 10}px > 672px")
     pills_block = "\n      ".join(pill_svg)
 
+    # Right Motif: 300x284 at x=756, y=44
     if motif_type == "portal":
         motif = f"""
-    <rect x="0" y="0" width="302" height="258" rx="16" fill="#070D1A" stroke="{accent}" stroke-opacity="0.38"/>
-    <rect x="0" y="0" width="302" height="32" rx="16" fill="{SURFACE}"/>
-    <circle cx="18" cy="16" r="4.5" fill="{CYAN}" opacity="0.85"/><circle cx="34" cy="16" r="4.5" fill="{INDIGO}" opacity="0.85"/><circle cx="50" cy="16" r="4.5" fill="{SKY}" opacity="0.5"/>
-    <rect x="74" y="10" width="160" height="12" rx="6" fill="{BORDER}"/>
-    <rect x="18" y="48" width="266" height="58" rx="10" fill="{accent}" fill-opacity="0.12" stroke="{accent}" stroke-opacity="0.45"/>
-    <rect x="30" y="64" width="142" height="10" rx="5" fill="{TEXT_MAIN}" opacity="0.88"/>
-    <rect x="30" y="82" width="204" height="7" rx="3.5" fill="{TEXT_MUTED}" opacity="0.65"/>
-    <rect x="18" y="120" width="126" height="58" rx="10" fill="{SURFACE}" stroke="{BORDER}"/>
-    <rect x="158" y="120" width="126" height="58" rx="10" fill="{SURFACE}" stroke="{BORDER}"/>
-    <rect x="30" y="136" width="68" height="9" rx="4.5" fill="{accent}" opacity="0.85"/>
-    <rect x="30" y="154" width="94" height="6" rx="3" fill="#64748B"/>
-    <rect x="170" y="136" width="72" height="9" rx="4.5" fill="{accent2}" opacity="0.85"/>
-    <rect x="170" y="154" width="94" height="6" rx="3" fill="#64748B"/>
-    <rect x="18" y="194" width="266" height="44" rx="10" fill="{SURFACE}" stroke="{accent}" stroke-opacity="0.3"/>
-    <circle cx="38" cy="216" r="6" fill="{CYAN}"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
-    <text x="54" y="221" class="{uid}-mono" font-size="12.5" fill="{TEXT_BODY}">LIVE · PRODUCTION</text>
+    <rect x="0" y="0" width="300" height="284" rx="16" fill="#070D1A" stroke="{accent}" stroke-opacity="0.38"/>
+    <rect x="0" y="0" width="300" height="34" rx="16" fill="{SURFACE}"/>
+    <circle cx="20" cy="17" r="4.5" fill="{CYAN}" opacity="0.85"/><circle cx="36" cy="17" r="4.5" fill="{INDIGO}" opacity="0.85"/><circle cx="52" cy="17" r="4.5" fill="{SKY}" opacity="0.5"/>
+    <rect x="76" y="11" width="160" height="12" rx="6" fill="{BORDER}"/>
+    <rect x="18" y="52" width="264" height="64" rx="10" fill="{accent}" fill-opacity="0.12" stroke="{accent}" stroke-opacity="0.45"/>
+    <rect x="30" y="68" width="144" height="10" rx="5" fill="{TEXT_MAIN}" opacity="0.88"/>
+    <rect x="30" y="88" width="204" height="7" rx="3.5" fill="{TEXT_MUTED}" opacity="0.65"/>
+    <rect x="18" y="132" width="124" height="66" rx="10" fill="{SURFACE}" stroke="{BORDER}"/>
+    <rect x="158" y="132" width="124" height="66" rx="10" fill="{SURFACE}" stroke="{BORDER}"/>
+    <rect x="30" y="150" width="68" height="9" rx="4.5" fill="{accent}" opacity="0.85"/>
+    <rect x="30" y="170" width="92" height="6" rx="3" fill="#64748B"/>
+    <rect x="170" y="150" width="72" height="9" rx="4.5" fill="{accent2}" opacity="0.85"/>
+    <rect x="170" y="170" width="92" height="6" rx="3" fill="#64748B"/>
+    <rect x="18" y="216" width="264" height="48" rx="10" fill="{SURFACE}" stroke="{accent}" stroke-opacity="0.3"/>
+    <circle cx="38" cy="240" r="6" fill="{CYAN}"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
+    <text x="54" y="245" class="{uid}-mono" font-size="12.5" fill="{TEXT_BODY}">LIVE · PRODUCTION</text>
 """
     elif motif_type == "agent":
         motif = f"""
-    <rect x="0" y="0" width="302" height="258" rx="16" fill="#070D1A" stroke="{accent}" stroke-opacity="0.38"/>
-    <text x="18" y="28" class="{uid}-mono" font-size="12" letter-spacing="1.8" fill="{accent}">AGENT GRAPH · LIVE</text>
-    <line x1="60" y1="86" x2="151" y2="86" stroke="{accent}" stroke-width="1.8" stroke-dasharray="4 4">
+    <rect x="0" y="0" width="300" height="284" rx="16" fill="#070D1A" stroke="{accent}" stroke-opacity="0.38"/>
+    <text x="18" y="30" class="{uid}-mono" font-size="12" letter-spacing="1.8" fill="{accent}">AGENT GRAPH · LIVE</text>
+    <line x1="60" y1="96" x2="150" y2="96" stroke="{accent}" stroke-width="1.8" stroke-dasharray="4 4">
       <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.2s" repeatCount="indefinite"/>
     </line>
-    <line x1="151" y1="86" x2="242" y2="86" stroke="{accent2}" stroke-width="1.8" stroke-dasharray="4 4">
+    <line x1="150" y1="96" x2="240" y2="96" stroke="{accent2}" stroke-width="1.8" stroke-dasharray="4 4">
       <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.2s" repeatCount="indefinite"/>
     </line>
-    <line x1="151" y1="86" x2="151" y2="174" stroke="{accent}" stroke-width="1.8" stroke-dasharray="4 4">
+    <line x1="150" y1="96" x2="150" y2="188" stroke="{accent}" stroke-width="1.8" stroke-dasharray="4 4">
       <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.4s" repeatCount="indefinite"/>
     </line>
-    <line x1="151" y1="174" x2="242" y2="174" stroke="{CYAN}" stroke-width="1.8" stroke-dasharray="4 4">
+    <line x1="150" y1="188" x2="240" y2="188" stroke="{CYAN}" stroke-width="1.8" stroke-dasharray="4 4">
       <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.4s" repeatCount="indefinite"/>
     </line>
-    <g transform="translate(18, 60)"><rect width="82" height="50" rx="10" fill="{SURFACE}" stroke="{accent}"/><text x="41" y="30" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{TEXT_MAIN}">INPUT</text></g>
-    <g transform="translate(110, 60)"><rect width="82" height="50" rx="10" fill="{SURFACE}" stroke="{accent2}" stroke-width="1.8"/><text x="41" y="30" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{accent}">ROUTER</text></g>
-    <g transform="translate(202, 60)"><rect width="82" height="50" rx="10" fill="{SURFACE}" stroke="{accent}"/><text x="41" y="30" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{TEXT_MAIN}">TOOLS</text></g>
-    <g transform="translate(110, 148)"><rect width="82" height="50" rx="10" fill="{SURFACE}" stroke="{accent2}"/><text x="41" y="30" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{TEXT_BODY}">MEMORY</text></g>
-    <g transform="translate(202, 148)"><rect width="82" height="50" rx="10" fill="{SURFACE}" stroke="{CYAN}"/><text x="41" y="30" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{CYAN}">ACTION</text></g>
-    <circle cx="151" cy="86" r="5" fill="{accent}"><animate attributeName="r" values="4;7;4" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/></circle>
-    <text x="18" y="234" class="{uid}-mono" font-size="11.5" fill="{TEXT_MUTED}">STATEFUL · TOOL-CALLING</text>
+    <g transform="translate(18, 70)"><rect width="80" height="52" rx="10" fill="{SURFACE}" stroke="{accent}"/><text x="40" y="31" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{TEXT_MAIN}">INPUT</text></g>
+    <g transform="translate(110, 70)"><rect width="80" height="52" rx="10" fill="{SURFACE}" stroke="{accent2}" stroke-width="1.8"/><text x="40" y="31" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{accent}">ROUTER</text></g>
+    <g transform="translate(202, 70)"><rect width="80" height="52" rx="10" fill="{SURFACE}" stroke="{accent}"/><text x="40" y="31" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{TEXT_MAIN}">TOOLS</text></g>
+    <g transform="translate(110, 162)"><rect width="80" height="52" rx="10" fill="{SURFACE}" stroke="{accent2}"/><text x="40" y="31" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{TEXT_BODY}">MEMORY</text></g>
+    <g transform="translate(202, 162)"><rect width="80" height="52" rx="10" fill="{SURFACE}" stroke="{CYAN}"/><text x="40" y="31" text-anchor="middle" class="{uid}-mono" font-size="12" fill="{CYAN}">ACTION</text></g>
+    <circle cx="150" cy="96" r="5" fill="{accent}"><animate attributeName="r" values="4;7;4" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/></circle>
+    <text x="18" y="256" class="{uid}-mono" font-size="12" fill="{TEXT_MUTED}">STATEFUL · TOOL-CALLING</text>
 """
     else:
         motif = f"""
-    <rect x="0" y="0" width="302" height="258" rx="16" fill="#070D1A" stroke="{accent}" stroke-opacity="0.38"/>
-    <text x="18" y="28" class="{uid}-mono" font-size="12" letter-spacing="1.8" fill="{accent}">SYSTEM TELEMETRY</text>
-    <g transform="translate(22, 56)">
-      <rect x="0" y="76" width="26" height="62" rx="5" fill="{accent}" opacity="0.4"/>
-      <rect x="38" y="52" width="26" height="86" rx="5" fill="{accent}" opacity="0.62"/>
-      <rect x="76" y="64" width="26" height="74" rx="5" fill="{accent2}" opacity="0.65"/>
-      <rect x="114" y="30" width="26" height="108" rx="5" fill="{accent}" opacity="0.85"/>
-      <rect x="152" y="42" width="26" height="96" rx="5" fill="{accent2}" opacity="0.8"/>
-      <rect x="190" y="14" width="26" height="124" rx="5" fill="{CYAN}" opacity="0.95"/>
-      <rect x="228" y="24" width="26" height="114" rx="5" fill="{SKY}" opacity="0.9"/>
+    <rect x="0" y="0" width="300" height="284" rx="16" fill="#070D1A" stroke="{accent}" stroke-opacity="0.38"/>
+    <text x="18" y="30" class="{uid}-mono" font-size="12" letter-spacing="1.8" fill="{accent}">SYSTEM TELEMETRY</text>
+    <g transform="translate(22, 62)">
+      <rect x="0" y="84" width="26" height="66" rx="5" fill="{accent}" opacity="0.4"/>
+      <rect x="38" y="58" width="26" height="92" rx="5" fill="{accent}" opacity="0.62"/>
+      <rect x="76" y="70" width="26" height="80" rx="5" fill="{accent2}" opacity="0.65"/>
+      <rect x="114" y="32" width="26" height="118" rx="5" fill="{accent}" opacity="0.85"/>
+      <rect x="152" y="46" width="26" height="104" rx="5" fill="{accent2}" opacity="0.8"/>
+      <rect x="190" y="14" width="26" height="136" rx="5" fill="{CYAN}" opacity="0.95"/>
+      <rect x="228" y="26" width="26" height="124" rx="5" fill="{SKY}" opacity="0.9"/>
     </g>
-    <path d="M 35 122 L 73 98 L 111 110 L 149 76 L 187 88 L 225 60 L 263 70" fill="none" stroke="{TEXT_MAIN}" stroke-width="2.2" stroke-linecap="round"/>
-    <circle cx="225" cy="60" r="5.5" fill="{CYAN}"><animate attributeName="r" values="4;7.5;4" dur="2s" repeatCount="indefinite"/></circle>
-    <line x1="18" y1="208" x2="284" y2="208" stroke="{BORDER}"/>
-    <text x="18" y="234" class="{uid}-mono" font-size="11.5" fill="{TEXT_MUTED}">REAL-TIME · SCALABLE API</text>
+    <path d="M 35 134 L 73 108 L 111 120 L 149 84 L 187 96 L 225 66 L 263 78" fill="none" stroke="{TEXT_MAIN}" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="225" cy="66" r="5.5" fill="{CYAN}"><animate attributeName="r" values="4;7.5;4" dur="2s" repeatCount="indefinite"/></circle>
+    <line x1="18" y1="228" x2="282" y2="228" stroke="{BORDER}"/>
+    <text x="18" y="256" class="{uid}-mono" font-size="12" fill="{TEXT_MUTED}">REAL-TIME · SCALABLE API</text>
 """
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" width="1100" height="340" role="img" aria-label="{esc(title)} — {esc(line1)}">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 372" width="1100" height="372" role="img" aria-label="{esc(title)} — {esc(line1)}">
   <defs>
     <linearGradient id="{uid}-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{BG_DARK}"/>
@@ -281,25 +316,25 @@ def make_project_card(
     .{uid}-serif {{ font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }}
   </style>
 
-  <rect width="1100" height="340" rx="20" fill="url(#{uid}-bg)"/>
-  <rect width="1100" height="340" rx="20" fill="url(#{uid}-glow)"/>
-  <rect x="1" y="1" width="1098" height="338" rx="19" fill="none" stroke="url(#{uid}-border)" stroke-width="1.4"/>
+  <rect width="1100" height="372" rx="20" fill="url(#{uid}-bg)"/>
+  <rect width="1100" height="372" rx="20" fill="url(#{uid}-glow)"/>
+  <rect x="1" y="1" width="1098" height="370" rx="19" fill="none" stroke="url(#{uid}-border)" stroke-width="1.4"/>
 
-  <g transform="translate(40, 40)">
+  <g transform="translate(44, 44)">
     <text x="0" y="15" class="{uid}-mono" font-size="13" letter-spacing="2.4" fill="{accent}">{esc(index_tag)}   ·   <tspan fill="{TEXT_MUTED}">{esc(category)}</tspan></text>
-    <text x="0" y="62" class="{uid}-serif" font-size="38" fill="{TEXT_MAIN}">{esc(title)}</text>
-    <text x="0" y="102" class="{uid}-sans" font-size="17.5" fill="{TEXT_BODY}">{esc(line1)}</text>
-    <text x="0" y="128" class="{uid}-sans" font-size="17.5" fill="{TEXT_MUTED}">{esc(line2)}</text>
+    <text x="0" y="62" class="{uid}-serif" font-size="34" fill="{TEXT_MAIN}">{esc(title)}</text>
+    <text x="0" y="102" class="{uid}-sans" font-size="16.5" fill="{TEXT_BODY}">{esc(line1)}</text>
+    <text x="0" y="128" class="{uid}-sans" font-size="16.5" fill="{TEXT_MUTED}">{esc(line2)}</text>
 
-    <g transform="translate(0, 150)">{hl_block}
+    <g transform="translate(0, 156)">{hl_block}
     </g>
 
-    <g transform="translate(0, 236)">
+    <g transform="translate(0, 252)">
       {pills_block}
     </g>
   </g>
 
-  <g transform="translate(760, 41)">{motif}
+  <g transform="translate(756, 44)">{motif}
   </g>
 </svg>
 """
@@ -308,30 +343,34 @@ def make_project_card(
 
 def make_more_projects():
     projects = [
-        ("RAG-Chatbot", "Streaming AI Q&A over docs", "MERN · Groq · Jina AI", "mydocchat.vercel.app"),
-        ("StudyFlow AI", "AI study planner & scheduler", "TypeScript · MERN", "studyflow-ai-three.vercel.app"),
-        ("SMIT Bootcamp LMS", "Cohorts, tasks & attendance", "MERN · React", "smit-bootcamp-lms-seven.vercel.app"),
-        ("Liquid Reveal", "Zero-dependency WebGL hero", "WebGL · JavaScript", "liquid-reveal.vercel.app"),
-        ("Social Media Platform", "Real-time feed & Docker API", "TypeScript · Express", "github.com/Qaziaaaa"),
-        ("Hotel Booking System", "Dynamic pricing & bookings", "MERN · PostgreSQL", "github.com/Qaziaaaa"),
+        ("RAG-Chatbot", "Streaming AI Q&A over docs", "MERN · Groq · Jina AI"),
+        ("StudyFlow AI", "AI study planner & scheduler", "TypeScript · MERN"),
+        ("SMIT Bootcamp LMS", "Cohorts, tasks & attendance", "MERN · React"),
+        ("Liquid Reveal", "Zero-dependency WebGL hero", "WebGL · JavaScript"),
+        ("Social Media Platform", "Real-time feed & Docker API", "TypeScript · Express"),
+        ("Hotel Booking System", "Dynamic pricing & bookings", "MERN · PostgreSQL"),
     ]
     cards = []
-    for i, (name, desc, stack, link) in enumerate(projects):
+    # 3 cols x 2 rows: 36 + 3*328 + 2*22 = 1064 (36px left & right margins)
+    for i, (name, desc, stack) in enumerate(projects):
+        assert_fits(f"more-projects name {name}", name, 17.5, 272, "sans-bold")
+        assert_fits(f"more-projects desc {name}", desc, 14.5, 288, "sans")
+        assert_fits(f"more-projects stack {name}", stack, 12.5, 288, "mono")
         col = i % 3
         row = i // 3
-        x = 32 + col * 352
-        y = 32 + row * 136
+        x = 36 + col * 350
+        y = 34 + row * 150
         accent = CYAN if i % 2 == 0 else INDIGO
         cards.append(f"""
   <g transform="translate({x}, {y})">
-    <rect width="332" height="118" rx="14" fill="{BG_MID}" fill-opacity="0.9" stroke="{accent}" stroke-opacity="0.32"/>
-    <circle cx="22" cy="28" r="4" fill="{accent}"/>
-    <text x="36" y="33" class="mp-sans" font-size="18" font-weight="700" fill="{TEXT_MAIN}">{esc(name)}</text>
-    <text x="22" y="62" class="mp-sans" font-size="14.5" fill="{TEXT_BODY}">{esc(desc)}</text>
-    <text x="22" y="94" class="mp-mono" font-size="12.5" fill="{accent}">{esc(stack)}</text>
+    <rect width="328" height="130" rx="15" fill="{BG_MID}" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.34"/>
+    <circle cx="22" cy="30" r="4" fill="{accent}"/>
+    <text x="36" y="36" class="mp-sans" font-size="17.5" font-weight="700" fill="{TEXT_MAIN}">{esc(name)}</text>
+    <text x="22" y="68" class="mp-sans" font-size="14.5" fill="{TEXT_BODY}">{esc(desc)}</text>
+    <text x="22" y="104" class="mp-mono" font-size="12.5" fill="{accent}">{esc(stack)}</text>
   </g>""")
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 318" width="1100" height="318" role="img" aria-label="Additional Shipped Projects">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 348" width="1100" height="348" role="img" aria-label="Additional Shipped Projects">
   <defs>
     <linearGradient id="mp-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{BG_DARK}"/>
@@ -342,8 +381,8 @@ def make_more_projects():
     .mp-sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
     .mp-mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }}
   </style>
-  <rect width="1100" height="318" rx="20" fill="url(#mp-bg)"/>
-  <rect x="1" y="1" width="1098" height="316" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.4"/>
+  <rect width="1100" height="348" rx="20" fill="url(#mp-bg)"/>
+  <rect x="1" y="1" width="1098" height="346" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.4"/>
   {"".join(cards)}
 </svg>
 """
@@ -353,25 +392,28 @@ def make_more_projects():
 def make_toolkit_grid():
     categories = [
         ("01 · LANGUAGES", CYAN, ["TypeScript", "JavaScript", "Python", "HTML5", "CSS3"]),
-        ("02 · FRONTEND", SKY, ["React 19", "Next.js", "Vite", "Tailwind CSS", "GSAP"]),
-        ("03 · BACKEND", CYAN, ["Node.js", "Express.js", "REST APIs", "WebSockets", "JWT"]),
+        ("02 · FRONTEND", SKY, ["React 19", "Next.js", "Vite", "Tailwind", "GSAP"]),
+        ("03 · BACKEND", CYAN, ["Node.js", "Express", "REST APIs", "WebSockets", "JWT"]),
         ("04 · AGENTIC AI", INDIGO, ["LangGraph", "LangChain", "LangSmith", "RAG", "Groq", "Gemini"]),
         ("05 · DATA & CLOUD", SKY, ["MongoDB", "PostgreSQL", "Supabase", "Redis", "Prisma"]),
-        ("06 · DEVOPS", INDIGO, ["Docker", "Vercel", "Git & GitHub", "Streamlit", "Postman"]),
+        ("06 · DEVOPS", INDIGO, ["Docker", "Vercel", "GitHub", "Streamlit", "Postman"]),
     ]
     cards = []
+    card_w, card_h = 328, 174
     for idx, (cat, color, items) in enumerate(categories):
         col = idx % 3
         row = idx // 3
-        x = 32 + col * 352
-        y = 30 + row * 158
+        x = 36 + col * 350
+        y = 34 + row * 194
         pills = []
-        px, py = 18, 52
+        px, py = 18, 54
         for item in items:
-            w = max(72, int(len(item) * 8.6 + 24))
-            if px + w > 316:
+            w = max(72, int(est_width(item, 12.5, "mono") + 24))
+            if px + w > card_w - 18:
                 px = 18
                 py += 38
+            if py + 28 > card_h - 14:
+                raise ValueError(f"OVERFLOW in toolkit-grid {cat}: pill '{item}' reaches y={py + 28} > {card_h - 14}")
             pills.append(
                 f'<rect x="{px}" y="{py}" width="{w}" height="28" rx="14" fill="{color}" fill-opacity="0.13" stroke="{color}" stroke-opacity="0.42"/>'
                 f'<text x="{px + w / 2:.1f}" y="{py + 19}" text-anchor="middle" class="tk-mono" font-size="12.5" fill="{TEXT_BODY}">{esc(item)}</text>'
@@ -379,13 +421,13 @@ def make_toolkit_grid():
             px += w + 8
         cards.append(f"""
   <g transform="translate({x}, {y})">
-    <rect width="332" height="140" rx="15" fill="{BG_MID}" fill-opacity="0.9" stroke="{color}" stroke-opacity="0.34"/>
-    <circle cx="20" cy="26" r="4" fill="{color}"/>
-    <text x="34" y="31" class="tk-mono" font-size="13" letter-spacing="1.8" fill="{color}">{esc(cat)}</text>
+    <rect width="{card_w}" height="{card_h}" rx="15" fill="{BG_MID}" fill-opacity="0.92" stroke="{color}" stroke-opacity="0.34"/>
+    <circle cx="20" cy="28" r="4" fill="{color}"/>
+    <text x="34" y="33" class="tk-mono" font-size="13" letter-spacing="1.8" fill="{color}">{esc(cat)}</text>
     {"".join(pills)}
   </g>""")
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 356" width="1100" height="356" role="img" aria-label="Technology and Agentic AI Toolkit">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 436" width="1100" height="436" role="img" aria-label="Technology and Agentic AI Toolkit">
   <defs>
     <linearGradient id="tk-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{BG_DARK}"/>
@@ -398,9 +440,9 @@ def make_toolkit_grid():
   <style>
     .tk-mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }}
   </style>
-  <rect width="1100" height="356" rx="20" fill="url(#tk-bg)"/>
-  <rect width="1100" height="356" rx="20" fill="url(#tk-grid)"/>
-  <rect x="1" y="1" width="1098" height="354" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.4"/>
+  <rect width="1100" height="436" rx="20" fill="url(#tk-bg)"/>
+  <rect width="1100" height="436" rx="20" fill="url(#tk-grid)"/>
+  <rect x="1" y="1" width="1098" height="434" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.4"/>
   {"".join(cards)}
 </svg>
 """
@@ -422,7 +464,6 @@ def make_contribution_snake():
     active_days = sum(1 for d in all_days if d["contributionCount"] > 0)
     busiest = max(all_days, key=lambda d: d["contributionCount"])
 
-    # Compute longest streak
     longest = 0
     cur = 0
     for d in all_days:
@@ -437,71 +478,109 @@ def make_contribution_snake():
     busiest_date = datetime.date.fromisoformat(busiest["date"]).strftime("%d %b %Y")
     range_str = f"{first_date.strftime('%b %Y')} – {last_date.strftime('%b %Y')}"
 
-    # Level colors matching Cyber-Slate + Cyan palette
+    EMPTY_COLOR = "#111C30"
     level_colors = {
-        "NONE": "#111C30",
+        "NONE": EMPTY_COLOR,
         "FIRST_QUARTILE": "#164E63",
         "SECOND_QUARTILE": "#0891B2",
         "THIRD_QUARTILE": "#06B6D4",
         "FOURTH_QUARTILE": "#22D3EE",
     }
 
-    # Build grid cells & month labels
-    gx0, gy0 = 74, 198
+    # Stacked clean layout (492px tall) so header, KPIs, and grid have ZERO collisions
+    gx0, gy0 = 76, 286
     cell, gap = 14, 4
-    step = cell + gap  # 18px per col/row
+    step = cell + gap  # 18px -> 53*18 = 954px -> ends at 1030px
+
+    # Build serpentine traversal order and map each (wi, di) -> step_index
+    visit_order = []
+    visit_map = {}
+    for wi, w in enumerate(weeks):
+        col_indices = range(len(w["contributionDays"])) if wi % 2 == 0 else range(len(w["contributionDays"]) - 1, -1, -1)
+        for di in col_indices:
+            idx = len(visit_order)
+            visit_map[(wi, di)] = idx
+            cx = gx0 + wi * step + cell / 2
+            cy = gy0 + di * step + cell / 2
+            visit_order.append((cx, cy))
+
+    total_steps = max(1, len(visit_order) - 1)
+    cycle_dur = 28.0  # seconds per full board eat + respawn
 
     cells_svg = []
     months_svg = []
     seen_months = set()
-    snake_points = []
 
     for wi, w in enumerate(weeks):
         x = gx0 + wi * step
-        # Month label on first day of week
         first_day_dt = datetime.date.fromisoformat(w["contributionDays"][0]["date"])
         ym = (first_day_dt.year, first_day_dt.month)
         if ym not in seen_months and wi < len(weeks) - 1:
             seen_months.add(ym)
-            months_svg.append(f'<text x="{x}" y="{gy0 - 12}">{first_day_dt.strftime("%b")}</text>')
-
-        # Serpentine snake path through every week
-        col_indices = range(len(w["contributionDays"])) if wi % 2 == 0 else range(len(w["contributionDays"]) - 1, -1, -1)
-        for di in col_indices:
-            d = w["contributionDays"][di]
-            y = gy0 + di * step
-            cx = x + cell / 2
-            cy = y + cell / 2
-            snake_points.append((cx, cy))
+            months_svg.append(f'<text x="{x}" y="{gy0 - 14}">{first_day_dt.strftime("%b")}</text>')
 
         for di, d in enumerate(w["contributionDays"]):
             y = gy0 + di * step
-            fill = level_colors.get(d["contributionLevel"], "#111C30")
-            delay = round((wi * 0.015) + (di * 0.01), 2)
-            cells_svg.append(
-                f'<rect class="hm-c" x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3.5" fill="{fill}" style="animation-delay:{delay}s"/>'
-            )
+            fill = level_colors.get(d["contributionLevel"], EMPTY_COLOR)
+            if d["contributionCount"] > 0:
+                # Sync exact eat moment with snake head arrival (active travel occupies 0.0 .. 0.92 of cycle)
+                t_eat = max(0.004, (visit_map[(wi, di)] / total_steps) * 0.92)
+                t_pre = t_eat - 0.002
+                t_gone = min(0.95, t_eat + 0.012)
+                assert 0 < t_pre < t_eat < t_gone < 0.96 < 1.0, (t_pre, t_eat, t_gone)
+                cells_svg.append(
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3.5" fill="{fill}">'
+                    f'<animate attributeName="fill" dur="{cycle_dur}s" repeatCount="indefinite" '
+                    f'values="{fill};{fill};#F8FAFC;{EMPTY_COLOR};{EMPTY_COLOR};{fill}" '
+                    f'keyTimes="0;{t_pre:.4f};{t_eat:.4f};{t_gone:.4f};0.96;1"/>'
+                    f'</rect>'
+                )
+            else:
+                cells_svg.append(
+                    f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3.5" fill="{EMPTY_COLOR}"/>'
+                )
 
-    # Build smooth SVG path for the glowing snake gliding across the contribution grid
-    path_d = "M " + " L ".join(f"{px:.1f} {py:.1f}" for px, py in snake_points)
-    # Build 6 trailing snake segments with staggered begin offsets
+    # Smooth snake path matching exact 0..0.92 travel window, then fading briefly while board respawns
+    path_d = "M " + " L ".join(f"{px:.1f} {py:.1f}" for px, py in visit_order)
     snake_segments = []
     seg_specs = [
-        (0.0, 6.2, "#F8FAFC", 1.0),
-        (-0.08, 5.6, CYAN, 0.95),
-        (-0.16, 5.0, CYAN, 0.8),
-        (-0.24, 4.4, SKY, 0.65),
-        (-0.32, 3.8, INDIGO, 0.5),
-        (-0.40, 3.2, INDIGO, 0.35),
+        (0.00, 6.4, "#F8FAFC", 1.0),
+        (0.06, 5.8, CYAN, 0.95),
+        (0.12, 5.2, CYAN, 0.85),
+        (0.18, 4.6, SKY, 0.72),
+        (0.24, 4.0, INDIGO, 0.58),
+        (0.30, 3.4, INDIGO, 0.42),
     ]
-    for offset, radius, color, op in seg_specs:
+    for lag, radius, color, op in seg_specs:
+        # Travel path in 25.76s (92% of 28s), wait at end while grid respawns, repeat every 28s
         snake_segments.append(
             f'<circle r="{radius}" fill="{color}" opacity="{op}" filter="url(#hm-glow)">'
-            f'<animateMotion dur="26s" begin="{offset}s" repeatCount="indefinite" path="{path_d}"/>'
+            f'<animateMotion dur="{cycle_dur}s" begin="{lag:.2f}s" repeatCount="indefinite" '
+            f'keyPoints="0;1;1" keyTimes="0;0.92;1" calcMode="linear" path="{path_d}"/>'
+            f'<animate attributeName="opacity" dur="{cycle_dur}s" begin="{lag:.2f}s" repeatCount="indefinite" '
+            f'values="{op};{op};0;0;{op}" keyTimes="0;0.91;0.94;0.98;1"/>'
             f'</circle>'
         )
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 416" width="1100" height="416" role="img" aria-label="GitHub contributions for Qaziaaaa: {total} contributions, {active_days} active days, {longest} day longest streak">
+    # 4 KPI Cards across x=40..1060 (4 * 240 + 3 * 20 = 1020px)
+    kpis = [
+        ("CONTRIBUTIONS", f"{total:,}", "past 12 months", CYAN),
+        ("ACTIVE DAYS", f"{active_days}", f"of {len(all_days)} days", SKY),
+        ("LONGEST STREAK", f"{longest} days", "consecutive", INDIGO),
+        ("BUSIEST DAY", f"{busiest['contributionCount']}", busiest_date, CYAN),
+    ]
+    kpi_svg = []
+    for i, (k_lbl, k_val, k_sub, k_col) in enumerate(kpis):
+        kx = 40 + i * 260
+        kpi_svg.append(f"""
+  <g transform="translate({kx}, 136)">
+    <rect width="240" height="96" rx="14" fill="{BG_MID}" fill-opacity="0.92" stroke="{k_col}" stroke-opacity="0.32"/>
+    <text x="18" y="26" class="hm-mono" font-size="11.5" letter-spacing="1.8" fill="{k_col}">{esc(k_lbl)}</text>
+    <text x="18" y="64" class="hm-serif" font-size="34" fill="{TEXT_MAIN}">{esc(k_val)}</text>
+    <text x="18" y="84" class="hm-mono" font-size="11.5" fill="{TEXT_MUTED}">{esc(k_sub)}</text>
+  </g>""")
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 484" width="1100" height="484" role="img" aria-label="GitHub contributions for Qaziaaaa: {total} contributions, {active_days} active days, {longest} day longest streak">
   <defs>
     <linearGradient id="hm-bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="{BG_DARK}"/>
@@ -520,54 +599,32 @@ def make_contribution_snake():
   <style>
     .hm-serif {{ font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }}
     .hm-mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }}
-    .hm-c {{ transform-box: fill-box; transform-origin: center; animation: hm-in 0.7s cubic-bezier(.34,1.56,.64,1) both; }}
-    @keyframes hm-in {{ from {{ opacity: 0; transform: scale(0.25); }} to {{ opacity: 1; transform: none; }} }}
-    @media (prefers-reduced-motion: reduce) {{ .hm-c {{ animation: none; }} .hm-motion {{ display: none; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .hm-motion {{ display: none; }} }}
   </style>
 
-  <rect width="1100" height="416" rx="20" fill="url(#hm-bg)"/>
-  <rect width="1100" height="416" rx="20" fill="url(#hm-light)"/>
-  <rect x="1" y="1" width="1098" height="414" rx="19" fill="none" stroke="{CYAN}" stroke-opacity="0.28" stroke-width="1.3"/>
+  <rect width="1100" height="484" rx="20" fill="url(#hm-bg)"/>
+  <rect width="1100" height="484" rx="20" fill="url(#hm-light)"/>
+  <rect x="1" y="1" width="1098" height="482" rx="19" fill="none" stroke="{CYAN}" stroke-opacity="0.28" stroke-width="1.3"/>
 
-  <!-- Header & Real Metrics -->
-  <text class="hm-mono" x="40" y="48" font-size="13" letter-spacing="2.6" fill="{CYAN}">COMMIT LOG · REAL GITHUB ACTIVITY</text>
-  <text class="hm-serif" x="38" y="92" font-size="30" fill="{TEXT_MAIN}">A year of shipping, <tspan font-style="italic" fill="{CYAN}">one commit</tspan> at a time.</text>
-  <text class="hm-mono" x="40" y="122" font-size="13" fill="{TEXT_MUTED}">{repos_count} repositories · {prs_count} pull requests · {range_str}</text>
+  <!-- Top Header -->
+  <text class="hm-mono" x="40" y="46" font-size="13" letter-spacing="2.6" fill="{CYAN}">COMMIT LOG · REAL GITHUB ACTIVITY</text>
+  <text class="hm-serif" x="38" y="90" font-size="32" fill="{TEXT_MAIN}">A year of shipping, <tspan font-style="italic" fill="{CYAN}">one square</tspan> at a time.</text>
+  <text class="hm-mono" x="1060" y="46" text-anchor="end" font-size="12.5" fill="{TEXT_MUTED}">{repos_count} REPOS · {prs_count} PRS · {range_str.upper()}</text>
 
-  <g transform="translate(546, 42)">
-    <text class="hm-mono" font-size="11.5" letter-spacing="1.8" fill="{CYAN}">CONTRIBUTIONS</text>
-    <text class="hm-serif" y="46" font-size="40" fill="{TEXT_MAIN}">{total:,}</text>
-    <text class="hm-mono" y="68" font-size="11.5" fill="{TEXT_MUTED}">past 12 months</text>
-  </g>
-  <g transform="translate(706, 42)">
-    <text class="hm-mono" font-size="11.5" letter-spacing="1.8" fill="{CYAN}">ACTIVE DAYS</text>
-    <text class="hm-serif" y="46" font-size="40" fill="{TEXT_MAIN}">{active_days}</text>
-    <text class="hm-mono" y="68" font-size="11.5" fill="{TEXT_MUTED}">of {len(all_days)} days</text>
-  </g>
-  <g transform="translate(848, 42)">
-    <text class="hm-mono" font-size="11.5" letter-spacing="1.8" fill="{INDIGO}">BEST STREAK</text>
-    <text class="hm-serif" y="46" font-size="40" fill="{TEXT_MAIN}">{longest}</text>
-    <text class="hm-mono" y="68" font-size="11.5" fill="{TEXT_MUTED}">consecutive days</text>
-  </g>
-  <g transform="translate(976, 42)">
-    <text class="hm-mono" font-size="11.5" letter-spacing="1.8" fill="{INDIGO}">BUSIEST DAY</text>
-    <text class="hm-serif" y="46" font-size="40" fill="{TEXT_MAIN}">{busiest['contributionCount']}</text>
-    <text class="hm-mono" y="68" font-size="11.5" fill="{TEXT_MUTED}">{busiest_date}</text>
-  </g>
-
-  <line x1="40" y1="150" x2="1060" y2="150" stroke="{BORDER}" stroke-width="1.2"/>
+  <!-- 4 Clean KPI Cards -->
+  {"".join(kpi_svg)}
 
   <!-- Month & Day Labels -->
   <g class="hm-mono" font-size="12" fill="{TEXT_MUTED}">
     {"".join(months_svg)}
   </g>
   <g class="hm-mono" font-size="11.5" fill="{TEXT_MUTED}" text-anchor="end">
-    <text x="62" y="{gy0 + 1 * step + 11}">Mon</text>
-    <text x="62" y="{gy0 + 3 * step + 11}">Wed</text>
-    <text x="62" y="{gy0 + 5 * step + 11}">Fri</text>
+    <text x="64" y="{gy0 + 1 * step + 11}">Mon</text>
+    <text x="64" y="{gy0 + 3 * step + 11}">Wed</text>
+    <text x="64" y="{gy0 + 5 * step + 11}">Fri</text>
   </g>
 
-  <!-- Heatmap Grid -->
+  <!-- Contribution Grid (squares flash & get eaten as snake passes!) -->
   <g>
     {"".join(cells_svg)}
   </g>
@@ -578,9 +635,9 @@ def make_contribution_snake():
   </g>
 
   <!-- Legend -->
-  <g transform="translate(40, 366)">
+  <g transform="translate(40, 442)">
     <text x="0" y="12" class="hm-mono" font-size="12" fill="{TEXT_MUTED}">LIVE SNAPSHOT · @Qaziaaaa</text>
-    <g transform="translate(816, 0)">
+    <g transform="translate(832, 0)">
       <text x="0" y="12" class="hm-mono" font-size="12" fill="{TEXT_MUTED}">Less</text>
       <rect x="42" y="1" width="13" height="13" rx="3" fill="#111C30"/>
       <rect x="60" y="1" width="13" height="13" rx="3" fill="#164E63"/>
@@ -596,7 +653,45 @@ def make_contribution_snake():
 
 
 def make_experience_certs():
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 374" width="1100" height="374" role="img" aria-label="Experience, Leadership and Certifications">
+    # Left: x=40..532 (492px), Divider x=556, Right: x=584..1060 (476px)
+    exp_items = [
+        ("Full-Stack Engineer & Team Lead", "Saylani Tech Labs · Jul 2026 – Present", CYAN),
+        ("MERN Stack Team Lead", "Ads Results 24/7 · May 2026 – Present", INDIGO),
+        ("Core Team Member (CSS Portal)", "CSS Society, UOP · Feb 2026 – Present", SKY),
+        ("Freelance Web Developer", "Digital Dream Web · Jan 2025 – Present", CYAN),
+    ]
+    exp_svg = []
+    for i, (role, meta, col) in enumerate(exp_items):
+        assert_fits(f"exp role {role}", role, 18, 450, "sans-bold")
+        assert_fits(f"exp meta {meta}", meta, 13.5, 450, "mono")
+        y = 48 + i * 78
+        exp_svg.append(f"""
+    <g transform="translate(0, {y})">
+      <circle cx="10" cy="9" r="5.5" fill="{col}"/>
+      <text x="30" y="14" class="ex-sans" font-size="18" font-weight="700" fill="{TEXT_MAIN}">{esc(role)}</text>
+      <text x="30" y="38" class="ex-mono" font-size="13.5" fill="{TEXT_MUTED}">{esc(meta)}</text>
+    </g>""")
+
+    certs = [
+        ("Google AI Essentials", "Google · 2026", CYAN),
+        ("Prompt Engineering", "Google · 2026", CYAN),
+        ("Web & Mobile Dev", "Saylani SMIT · 2024–26", SKY),
+        ("Intro to ML", "Kaggle · 2026", INDIGO),
+    ]
+    cert_svg = []
+    for i, (c_title, c_meta, col) in enumerate(certs):
+        assert_fits(f"cert title {c_title}", c_title, 16, 198, "sans-bold")
+        assert_fits(f"cert meta {c_meta}", c_meta, 12.5, 198, "mono")
+        cx = (i % 2) * 246
+        cy = 128 + (i // 2) * 106
+        cert_svg.append(f"""
+    <g transform="translate({cx}, {cy})">
+      <rect width="230" height="90" rx="14" fill="{BG_MID}" stroke="{BORDER}"/>
+      <text x="16" y="36" class="ex-sans" font-size="16" font-weight="700" fill="{TEXT_MAIN}">{esc(c_title)}</text>
+      <text x="16" y="64" class="ex-mono" font-size="12.5" fill="{col}">{esc(c_meta)}</text>
+    </g>""")
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 412" width="1100" height="412" role="img" aria-label="Experience, Leadership and Certifications">
   <defs>
     <linearGradient id="ex-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{BG_DARK}"/>
@@ -608,64 +703,26 @@ def make_experience_certs():
     .ex-mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }}
   </style>
 
-  <rect width="1100" height="374" rx="20" fill="url(#ex-bg)"/>
-  <rect x="1" y="1" width="1098" height="372" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.4"/>
+  <rect width="1100" height="412" rx="20" fill="url(#ex-bg)"/>
+  <rect x="1" y="1" width="1098" height="410" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.4"/>
 
   <!-- Left: Experience -->
-  <g transform="translate(38, 36)">
+  <g transform="translate(40, 40)">
     <text x="0" y="14" class="ex-mono" font-size="13.5" letter-spacing="2.2" fill="{CYAN}">EXPERIENCE &amp; LEADERSHIP</text>
-    <line x1="10" y1="42" x2="10" y2="288" stroke="{BORDER}" stroke-width="2"/>
-
-    <g transform="translate(0, 42)">
-      <circle cx="10" cy="9" r="5.5" fill="{CYAN}"/>
-      <text x="30" y="14" class="ex-sans" font-size="18.5" font-weight="700" fill="{TEXT_MAIN}">Full-Stack Engineer &amp; Team Lead</text>
-      <text x="30" y="38" class="ex-mono" font-size="13.5" fill="{TEXT_MUTED}">Saylani Tech Labs · Jul 2026 – Present</text>
-    </g>
-
-    <g transform="translate(0, 108)">
-      <circle cx="10" cy="9" r="5.5" fill="{INDIGO}"/>
-      <text x="30" y="14" class="ex-sans" font-size="18.5" font-weight="700" fill="{TEXT_MAIN}">MERN Stack Team Lead</text>
-      <text x="30" y="38" class="ex-mono" font-size="13.5" fill="{TEXT_MUTED}">Ads Results 24/7 · May 2026 – Present</text>
-    </g>
-
-    <g transform="translate(0, 174)">
-      <circle cx="10" cy="9" r="5.5" fill="{SKY}"/>
-      <text x="30" y="14" class="ex-sans" font-size="18.5" font-weight="700" fill="{TEXT_MAIN}">Core Team Member (CSS Portal)</text>
-      <text x="30" y="38" class="ex-mono" font-size="13.5" fill="{TEXT_MUTED}">Computing Students Society, UOP · Feb 2026 – Present</text>
-    </g>
-
-    <g transform="translate(0, 240)">
-      <circle cx="10" cy="9" r="5.5" fill="{CYAN}"/>
-      <text x="30" y="14" class="ex-sans" font-size="18.5" font-weight="700" fill="{TEXT_MAIN}">Freelance Web Developer</text>
-      <text x="30" y="38" class="ex-mono" font-size="13.5" fill="{TEXT_MUTED}">Digital Dream Web &amp; Graphic · Jan 2025 – Present</text>
-    </g>
+    <line x1="10" y1="48" x2="10" y2="306" stroke="{BORDER}" stroke-width="2"/>
+    {"".join(exp_svg)}
   </g>
 
-  <line x1="560" y1="36" x2="560" y2="338" stroke="{BORDER}" stroke-width="1.3"/>
+  <line x1="556" y1="40" x2="556" y2="372" stroke="{BORDER}" stroke-width="1.3"/>
 
   <!-- Right: Education & Certifications -->
-  <g transform="translate(592, 36)">
+  <g transform="translate(584, 40)">
     <text x="0" y="14" class="ex-mono" font-size="13.5" letter-spacing="2.2" fill="{INDIGO}">EDUCATION &amp; CERTIFICATIONS</text>
 
-    <rect x="0" y="34" width="470" height="68" rx="14" fill="{BG_MID}" stroke="{CYAN}" stroke-opacity="0.38"/>
-    <text x="18" y="62" class="ex-sans" font-size="17.5" font-weight="700" fill="{TEXT_MAIN}">BS Software Engineering</text>
-    <text x="18" y="86" class="ex-mono" font-size="13" fill="{TEXT_MUTED}">University of Peshawar · 2024 – 2028</text>
-
-    <rect x="0" y="116" width="228" height="82" rx="14" fill="{BG_MID}" stroke="{BORDER}"/>
-    <text x="16" y="146" class="ex-sans" font-size="16" font-weight="700" fill="{TEXT_MAIN}">Google AI Essentials</text>
-    <text x="16" y="172" class="ex-mono" font-size="13" fill="{CYAN}">Google · 2026</text>
-
-    <rect x="242" y="116" width="228" height="82" rx="14" fill="{BG_MID}" stroke="{BORDER}"/>
-    <text x="258" y="146" class="ex-sans" font-size="16" font-weight="700" fill="{TEXT_MAIN}">Prompt Engineering</text>
-    <text x="258" y="172" class="ex-mono" font-size="13" fill="{CYAN}">Google · 2026</text>
-
-    <rect x="0" y="212" width="228" height="82" rx="14" fill="{BG_MID}" stroke="{BORDER}"/>
-    <text x="16" y="242" class="ex-sans" font-size="16" font-weight="700" fill="{TEXT_MAIN}">Web &amp; Mobile Dev</text>
-    <text x="16" y="268" class="ex-mono" font-size="13" fill="{SKY}">Saylani SMIT · 2024–26</text>
-
-    <rect x="242" y="212" width="228" height="82" rx="14" fill="{BG_MID}" stroke="{BORDER}"/>
-    <text x="258" y="242" class="ex-sans" font-size="16" font-weight="700" fill="{TEXT_MAIN}">Intro to ML</text>
-    <text x="258" y="268" class="ex-mono" font-size="13" fill="{INDIGO}">Kaggle · 2026</text>
+    <rect x="0" y="38" width="476" height="74" rx="14" fill="{BG_MID}" stroke="{CYAN}" stroke-opacity="0.38"/>
+    <text x="18" y="68" class="ex-sans" font-size="17.5" font-weight="700" fill="{TEXT_MAIN}">BS Software Engineering</text>
+    <text x="18" y="94" class="ex-mono" font-size="13" fill="{TEXT_MUTED}">University of Peshawar · 2024 – 2028</text>
+    {"".join(cert_svg)}
   </g>
 </svg>
 """
@@ -684,7 +741,7 @@ def make_footer_signature():
         f'<circle cx="{cx}" cy="222" r="{r}" fill="{c}"><animate attributeName="cy" values="224;42" dur="{dur}s" begin="{beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0" dur="{dur}s" begin="{beg}s" repeatCount="indefinite"/></circle>'
         for cx, r, dur, beg, c in sparks
     )
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 224" width="1100" height="224" role="img" aria-label="Qazi Farhan Ahmad — Engineering web platforms and agentic AI systems that ship.">
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 228" width="1100" height="228" role="img" aria-label="Qazi Farhan Ahmad — Engineering web platforms and agentic AI systems that ship.">
   <defs>
     <linearGradient id="sig-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="{BG_DARK}"/>
@@ -721,17 +778,17 @@ def make_footer_signature():
     }}
   </style>
 
-  <rect width="1100" height="224" rx="20" fill="url(#sig-bg)"/>
-  <rect width="1100" height="224" rx="20" fill="url(#sig-glow)"/>
-  <rect x="1" y="1" width="1098" height="222" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.4"/>
+  <rect width="1100" height="228" rx="20" fill="url(#sig-bg)"/>
+  <rect width="1100" height="228" rx="20" fill="url(#sig-glow)"/>
+  <rect x="1" y="1" width="1098" height="226" rx="19" fill="none" stroke="{BORDER}" stroke-width="1.4"/>
 
   <g opacity="0.9">
     {spark_nodes}
   </g>
 
-  <text class="sig-serif sig-name" x="550" y="106" text-anchor="middle" font-size="64" font-style="italic" font-weight="400" letter-spacing="-0.5">Qazi Farhan Ahmad</text>
-  <path class="sig-rule" d="M180 136 H920" stroke="url(#sig-line)" stroke-width="1.4"/>
-  <text class="sig-mono sig-in" x="550" y="176" text-anchor="middle" font-size="14.5" letter-spacing="2.4" fill="{TEXT_BODY}">ENGINEERING WEB PLATFORMS &amp; AGENTIC AI SYSTEMS THAT SHIP.</text>
+  <text class="sig-serif sig-name" x="550" y="108" text-anchor="middle" font-size="64" font-style="italic" font-weight="400" letter-spacing="-0.5">Qazi Farhan Ahmad</text>
+  <path class="sig-rule" d="M180 138 H920" stroke="url(#sig-line)" stroke-width="1.4"/>
+  <text class="sig-mono sig-in" x="550" y="178" text-anchor="middle" font-size="14" letter-spacing="2.2" fill="{TEXT_BODY}">ENGINEERING WEB PLATFORMS &amp; AGENTIC AI SYSTEMS THAT SHIP.</text>
 </svg>
 """
     write_svg("footer-signature.svg", svg)
@@ -745,63 +802,63 @@ def main():
     make_project_card(
         "project-css-uop.svg", "p1", "01", "FLAGSHIP WEB PLATFORM",
         "CSS Society UOP Portal",
-        "Official Computing Students Society portal at University of Peshawar —",
-        "managing events, galleries, alumni records, and certificate verification.",
-        [("Live in Production", "cssuop.org"), ("Full Frontend Lead", "Wireframe to Deploy"), ("Community Scale", "Events & Certificates")],
+        "Official Computing Students Society portal at UOP —",
+        "events, galleries, alumni directory & certificates.",
+        [("Live Production", "cssuop.org"), ("Frontend Lead", "Wireframe to Deploy"), ("Community Scale", "Events & Certs")],
         ["React 19", "TypeScript", "Tailwind CSS"],
         CYAN, SKY, "portal",
     )
     make_project_card(
         "project-rsg-pakistan.svg", "p2", "02", "FLAGSHIP WEB PLATFORM",
         "RSG Pakistan",
-        "Full-scale web platform engineered with clean TypeScript architecture,",
-        "interactive user flows, and high-polish responsive deployment.",
-        [("Live in Production", "rsg-pakistan.vercel.app"), ("Modern Stack", "TypeScript + Next.js"), ("High Polish UI", "Fast & Responsive")],
+        "Full-scale web platform built with clean TypeScript,",
+        "interactive sections & fast Vercel deployment.",
+        [("Live Production", "rsg-pakistan.vercel"), ("Modern Stack", "Next.js + TS"), ("Polished UI", "Fast & Responsive")],
         ["TypeScript", "Next.js", "Tailwind CSS"],
         SKY, CYAN, "portal",
     )
     make_project_card(
         "project-medical-ai.svg", "p3", "03", "AI-POWERED SAAS",
         "Medical AI SaaS",
-        "Healthcare practice management platform combining patient records,",
-        "AI-powered diagnostic assistance, analytics dashboards, and RBAC.",
-        [("AI Diagnostics", "Clinical Assistance"), ("Analytics Suite", "Live Dashboards"), ("Secure Auth", "Role-Based Access")],
+        "Healthcare practice platform with patient records,",
+        "AI diagnostic assistance, analytics & RBAC.",
+        [("AI Diagnostics", "Clinical Support"), ("Analytics Suite", "Live Dashboards"), ("Secure Auth", "Role-Based Access")],
         ["React", "Node.js", "MongoDB", "AI"],
         INDIGO, CYAN, "analytics",
     )
     make_project_card(
         "project-support-agent.svg", "p4", "04", "AGENTIC AI SYSTEM",
         "AI Customer Support Agent",
-        "Autonomous multi-step customer support agent built with stateful graphs,",
-        "tool-calling workflows, full LangSmith tracing, and Streamlit UI.",
-        [("Stateful Agent", "LangGraph Flows"), ("Observable", "LangSmith Tracing"), ("Multi-Step Tools", "Auto Routing")],
+        "Autonomous multi-step customer support agent with",
+        "stateful graphs, tool routing & LangSmith tracing.",
+        [("Stateful Agent", "LangGraph Flows"), ("Observable", "LangSmith Traces"), ("Tool Calling", "Auto Routing")],
         ["LangGraph", "LangChain", "Python", "Streamlit"],
         INDIGO, SKY, "agent",
     )
     make_project_card(
         "project-policy-analyst.svg", "p5", "05", "AGENTIC AI ANALYTICS",
         "Pakistan Policy Impact Analyst",
-        "AI-driven policy analysis system evaluating socio-economic and legislative",
-        "impacts across Pakistan with structured, evidence-backed reasoning.",
-        [("Policy Reasoning", "Structured Insights"), ("Domain Focused", "Pakistan Policy"), ("AI Pipeline", "Python Engine")],
+        "AI policy analysis system evaluating legislative &",
+        "socio-economic impacts with structured reasoning.",
+        [("Policy Analysis", "Structured Output"), ("Domain Focus", "Pakistan Policy"), ("AI Engine", "Python Pipeline")],
         ["Python", "Agentic AI", "LLM Pipelines"],
         SKY, INDIGO, "agent",
     )
     make_project_card(
         "project-ai-planner.svg", "p6", "06", "AI PRODUCTIVITY TOOL",
         "AI Project Planner",
-        "Intelligent planning workspace converting rough product ideas into",
-        "structured roadmaps, visual dependency graphs, and smart schedules.",
-        [("Idea to Roadmap", "Groq LLM Powered"), ("Visual Flows", "ReactFlow Canvas"), ("Live Web App", "Instant Planning")],
+        "Intelligent planning workspace turning rough ideas",
+        "into structured roadmaps & visual dependency flows.",
+        [("Idea to Plan", "Groq LLM Powered"), ("Visual Canvas", "ReactFlow Graph"), ("Live Web App", "Instant Schedules")],
         ["TypeScript", "ReactFlow", "Groq LLM", "Vite"],
         CYAN, INDIGO, "agent",
     )
     make_project_card(
         "project-nova-ecommerce.svg", "p7", "07", "FULL-STACK COMMERCE",
         "NOVA — E-Commerce System",
-        "Production-grade MERN e-commerce platform with OTP authentication,",
-        "Stripe payments, admin analytics, and hardened security architecture.",
-        [("Stripe Checkout", "Full Payment Flow"), ("Admin Analytics", "Orders & Inventory"), ("Hardened Auth", "OTP · JWT · CSRF")],
+        "Production MERN e-commerce platform with OTP auth,",
+        "Stripe checkout, admin analytics & hardened APIs.",
+        [("Stripe Payments", "Full Checkout"), ("Admin Suite", "Orders & Stock"), ("Hardened Auth", "OTP · JWT · CSRF")],
         ["React 19", "TypeScript", "MongoDB", "Stripe"],
         CYAN, SKY, "analytics",
     )

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 356" width="1100" height="356" role="img" aria-label="About Qazi Farhan Ahmad — Web and Agentic AI Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 384" width="1100" height="384" role="img" aria-label="About Qazi Farhan Ahmad — Web and Agentic AI Engineer">
   <defs>
     <linearGradient id="ab-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#020617"/>
@@ -24,46 +24,46 @@
     .ab-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
   </style>
 
-  <rect width="1100" height="356" rx="20" fill="url(#ab-bg)"/>
-  <rect width="1100" height="356" rx="20" fill="url(#ab-grid)"/>
-  <rect width="1100" height="356" rx="20" fill="url(#ab-glow)"/>
-  <rect x="1" y="1" width="1098" height="354" rx="19" fill="none" stroke="url(#ab-border)" stroke-width="1.5"/>
+  <rect width="1100" height="384" rx="20" fill="url(#ab-bg)"/>
+  <rect width="1100" height="384" rx="20" fill="url(#ab-grid)"/>
+  <rect width="1100" height="384" rx="20" fill="url(#ab-glow)"/>
+  <rect x="1" y="1" width="1098" height="382" rx="19" fill="none" stroke="url(#ab-border)" stroke-width="1.5"/>
 
-  <!-- Left Narrative -->
-  <g transform="translate(40, 42)">
+  <!-- Left Narrative (x=44..616) -->
+  <g transform="translate(44, 46)">
     <circle cx="7" cy="9" r="5" fill="#22D3EE">
       <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
     <text x="22" y="14" class="ab-mono" font-size="13.5" letter-spacing="2.2" fill="#22D3EE">WEB &amp; AGENTIC AI ENGINEER · PESHAWAR</text>
 
-    <text x="0" y="64" class="ab-serif" font-size="33" fill="#F8FAFC">Engineering clean web platforms</text>
-    <text x="0" y="102" class="ab-serif" font-size="33" fill="#22D3EE" font-style="italic">&amp; autonomous agentic AI systems.</text>
+    <text x="0" y="68" class="ab-serif" font-size="32" fill="#F8FAFC">Engineering clean web platforms</text>
+    <text x="0" y="108" class="ab-serif" font-size="32" fill="#22D3EE" font-style="italic">&amp; autonomous agentic AI systems.</text>
 
-    <text x="0" y="152" class="ab-sans" font-size="18" fill="#E2E8F0">I approach software with a web-engineering mindset — turning</text>
-    <text x="0" y="180" class="ab-sans" font-size="18" fill="#E2E8F0">real product ideas into fast full-stack apps and AI agents.</text>
+    <text x="0" y="162" class="ab-sans" font-size="17" fill="#E2E8F0">I approach software with a web-engineering mindset —</text>
+    <text x="0" y="190" class="ab-sans" font-size="17" fill="#E2E8F0">turning real ideas into fast full-stack apps &amp; AI agents.</text>
 
-    <text x="0" y="224" class="ab-sans" font-size="16.5" fill="#94A3B8">Leading engineering teams at <tspan fill="#F8FAFC" font-weight="600">Saylani Tech Labs</tspan> &amp; <tspan fill="#F8FAFC" font-weight="600">Ads Results 24/7</tspan>,</text>
-    <text x="0" y="250" class="ab-sans" font-size="16.5" fill="#94A3B8">and pursuing <tspan fill="#F8FAFC" font-weight="600">BS Software Engineering</tspan> at University of Peshawar.</text>
+    <text x="0" y="242" class="ab-sans" font-size="15.5" fill="#94A3B8">Leading teams at <tspan fill="#F8FAFC" font-weight="600">Saylani Tech Labs</tspan> &amp; <tspan fill="#F8FAFC" font-weight="600">Ads Results 24/7</tspan>.</text>
+    <text x="0" y="270" class="ab-sans" font-size="15.5" fill="#94A3B8"><tspan fill="#F8FAFC" font-weight="600">BS Software Engineering</tspan> · University of Peshawar.</text>
   </g>
 
-  <line x1="654" y1="36" x2="654" y2="320" stroke="#1E293B" stroke-width="1.4"/>
+  <line x1="644" y1="38" x2="644" y2="346" stroke="#1E293B" stroke-width="1.4"/>
 
-  <!-- Right Two Focus Pillars -->
-  <g transform="translate(684, 38)">
-    <rect x="0" y="0" width="380" height="128" rx="16" fill="#0B1120" fill-opacity="0.9" stroke="#22D3EE" stroke-opacity="0.4"/>
-    <circle cx="24" cy="30" r="4.5" fill="#22D3EE">
+  <!-- Right Focus Pillars (x=676..1056) -->
+  <g transform="translate(676, 44)">
+    <rect x="0" y="0" width="380" height="136" rx="16" fill="#0B1120" fill-opacity="0.92" stroke="#22D3EE" stroke-opacity="0.4"/>
+    <circle cx="24" cy="32" r="4.5" fill="#22D3EE">
       <animate attributeName="opacity" values="1;0.25;1" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <text x="38" y="35" class="ab-mono" font-size="13" letter-spacing="1.8" fill="#22D3EE">01 · WEB ENGINEERING</text>
-    <text x="22" y="70" class="ab-sans" font-size="19" font-weight="700" fill="#F8FAFC">Production Full-Stack Apps</text>
-    <text x="22" y="100" class="ab-sans" font-size="15" fill="#94A3B8">Next.js · React · TypeScript · MERN</text>
+    <text x="38" y="37" class="ab-mono" font-size="13" letter-spacing="1.8" fill="#22D3EE">01 · WEB ENGINEERING</text>
+    <text x="22" y="74" class="ab-sans" font-size="19" font-weight="700" fill="#F8FAFC">Production Full-Stack Apps</text>
+    <text x="22" y="106" class="ab-sans" font-size="15" fill="#94A3B8">Next.js · React · TypeScript · MERN</text>
 
-    <rect x="0" y="150" width="380" height="128" rx="16" fill="#0B1120" fill-opacity="0.9" stroke="#818CF8" stroke-opacity="0.45"/>
-    <circle cx="24" cy="180" r="4.5" fill="#818CF8">
+    <rect x="0" y="160" width="380" height="136" rx="16" fill="#0B1120" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.45"/>
+    <circle cx="24" cy="192" r="4.5" fill="#818CF8">
       <animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" repeatCount="indefinite"/>
     </circle>
-    <text x="38" y="185" class="ab-mono" font-size="13" letter-spacing="1.8" fill="#818CF8">02 · AGENTIC AI SYSTEMS</text>
-    <text x="22" y="220" class="ab-sans" font-size="19" font-weight="700" fill="#F8FAFC">Autonomous Agents &amp; RAG</text>
-    <text x="22" y="250" class="ab-sans" font-size="15" fill="#94A3B8">LangGraph · LangChain · Groq · Gemini</text>
+    <text x="38" y="197" class="ab-mono" font-size="13" letter-spacing="1.8" fill="#818CF8">02 · AGENTIC AI SYSTEMS</text>
+    <text x="22" y="234" class="ab-sans" font-size="19" font-weight="700" fill="#F8FAFC">Autonomous Agents &amp; RAG</text>
+    <text x="22" y="266" class="ab-sans" font-size="15" fill="#94A3B8">LangGraph · LangChain · Groq · Gemini</text>
   </g>
 </svg>

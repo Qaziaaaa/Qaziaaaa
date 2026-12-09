@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 124" width="1100" height="124" role="img" aria-label="02 SELECTED WORK: Products, built to ship.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 128" width="1100" height="128" role="img" aria-label="02 SELECTED WORK: Products, built to ship.">
   <defs>
     <linearGradient id="tw-line" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="1072" y2="0">
       <stop offset="0" stop-color="#22D3EE"/>
@@ -32,13 +32,13 @@
     <text class="tw-mono" x="28" y="32" font-size="14" letter-spacing="3" fill="#94A3B8"><tspan fill="#22D3EE" font-weight="700">02</tspan>   SELECTED WORK</text>
   </g>
   <g class="tw-in tw-d2">
-    <text class="tw-serif" x="26" y="88" font-size="48" font-weight="400" letter-spacing="-0.8" fill="#F8FAFC">Products, <tspan font-style="italic" fill="url(#tw-sheen)">built to ship.</tspan></text>
+    <text class="tw-serif" x="26" y="90" font-size="46" font-weight="400" letter-spacing="-0.6" fill="#F8FAFC">Products, <tspan font-style="italic" fill="url(#tw-sheen)">built to ship.</tspan></text>
   </g>
   <g class="tw-in tw-d3">
     <text class="tw-mono" x="1072" y="32" text-anchor="end" font-size="13" letter-spacing="2.4" fill="#94A3B8">FLAGSHIP PROJECTS</text>
   </g>
-  <path class="tw-draw" d="M28 110 H1072" stroke="url(#tw-line)" stroke-width="1.5"/>
-  <circle cx="28" cy="110" r="7.5" fill="url(#tw-pulse)" opacity="0">
+  <path class="tw-draw" d="M28 114 H1072" stroke="url(#tw-line)" stroke-width="1.5"/>
+  <circle cx="28" cy="114" r="7.5" fill="url(#tw-pulse)" opacity="0">
     <animate attributeName="cx" values="28;1072" dur="5.6s" begin="1.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .55 1"/>
     <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.15;1" dur="5.6s" begin="1.6s" repeatCount="indefinite"/>
   </circle>
