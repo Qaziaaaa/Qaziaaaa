@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 312" width="1200" height="312" role="img" aria-label="Medical AI SaaS — Healthcare practice management platform combining patient records,">
+  <defs>
+    <linearGradient id="p3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020617"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="p3-glow" cx="88%" cy="18%" r="65%">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#22D3EE" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p3-border" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.65"/>
+      <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .p3-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .p3-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .p3-serif { font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif; }
+  </style>
+
+  <rect width="1200" height="312" rx="20" fill="url(#p3-bg)"/>
+  <rect width="1200" height="312" rx="20" fill="url(#p3-glow)"/>
+  <rect x="1" y="1" width="1198" height="310" rx="19" fill="none" stroke="url(#p3-border)" stroke-width="1.3"/>
+
+  <!-- Left Content -->
+  <g transform="translate(44, 38)">
+    <text x="0" y="14" class="p3-mono" font-size="11.5" letter-spacing="2.4" fill="#A78BFA">03   ·   <tspan fill="#94A3B8">AI-POWERED SAAS</tspan></text>
+    <text x="0" y="56" class="p3-serif" font-size="34" fill="#F8FAFC">Medical AI SaaS</text>
+    <text x="0" y="92" class="p3-sans" font-size="15.5" fill="#CBD5E1">Healthcare practice management platform combining patient records,</text>
+    <text x="0" y="114" class="p3-sans" font-size="15.5" fill="#94A3B8">AI-powered diagnostic assistance, analytics dashboards, and role-based access.</text>
+
+    <!-- Highlights -->
+    <g transform="translate(0, 136)">
+      <g transform="translate(0, 0)">
+        <rect width="224" height="58" rx="10" fill="#0B1120" fill-opacity="0.88" stroke="#A78BFA" stroke-opacity="0.28"/>
+        <text x="14" y="25" class="p3-sans" font-size="14.5" font-weight="700" fill="#F8FAFC">AI Diagnostics</text>
+        <text x="14" y="45" class="p3-mono" font-size="11" fill="#94A3B8">Clinical Assistance</text>
+      </g>
+      <g transform="translate(238, 0)">
+        <rect width="224" height="58" rx="10" fill="#0B1120" fill-opacity="0.88" stroke="#A78BFA" stroke-opacity="0.28"/>
+        <text x="14" y="25" class="p3-sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Analytics Suite</text>
+        <text x="14" y="45" class="p3-mono" font-size="11" fill="#94A3B8">Real-Time Dashboards</text>
+      </g>
+      <g transform="translate(476, 0)">
+        <rect width="224" height="58" rx="10" fill="#0B1120" fill-opacity="0.88" stroke="#A78BFA" stroke-opacity="0.28"/>
+        <text x="14" y="25" class="p3-sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Secure Auth</text>
+        <text x="14" y="45" class="p3-mono" font-size="11" fill="#94A3B8">Role-Based Access</text>
+      </g>
+    </g>
+
+    <!-- Stack Pills -->
+    <g transform="translate(0, 214)">
+      <rect x="0" y="0" width="68" height="26" rx="13" fill="#A78BFA" fill-opacity="0.12" stroke="#A78BFA" stroke-opacity="0.4"/><text x="34.0" y="17" text-anchor="middle" class="p3-mono" font-size="11.5" fill="#E2E8F0">React</text>
+      <rect x="78" y="0" width="82" height="26" rx="13" fill="#A78BFA" fill-opacity="0.12" stroke="#A78BFA" stroke-opacity="0.4"/><text x="119.0" y="17" text-anchor="middle" class="p3-mono" font-size="11.5" fill="#E2E8F0">Node.js</text>
+      <rect x="170" y="0" width="82" height="26" rx="13" fill="#A78BFA" fill-opacity="0.12" stroke="#A78BFA" stroke-opacity="0.4"/><text x="211.0" y="17" text-anchor="middle" class="p3-mono" font-size="11.5" fill="#E2E8F0">MongoDB</text>
+      <rect x="262" y="0" width="138" height="26" rx="13" fill="#A78BFA" fill-opacity="0.12" stroke="#A78BFA" stroke-opacity="0.4"/><text x="331.0" y="17" text-anchor="middle" class="p3-mono" font-size="11.5" fill="#E2E8F0">AI Diagnostics</text>
+    </g>
+  </g>
+
+  <!-- Right Motif -->
+  <g transform="translate(840, 38)">
+    <rect x="0" y="0" width="316" height="236" rx="14" fill="#070D1A" stroke="#A78BFA" stroke-opacity="0.35"/>
+    <text x="18" y="26" class="p3-mono" font-size="10.5" letter-spacing="1.8" fill="#A78BFA">SYSTEM TELEMETRY</text>
+    <g transform="translate(24, 52)">
+      <rect x="0" y="70" width="28" height="60" rx="5" fill="#A78BFA" opacity="0.45"/>
+      <rect x="40" y="48" width="28" height="82" rx="5" fill="#A78BFA" opacity="0.65"/>
+      <rect x="80" y="60" width="28" height="70" rx="5" fill="#22D3EE" opacity="0.6"/>
+      <rect x="120" y="28" width="28" height="102" rx="5" fill="#A78BFA" opacity="0.85"/>
+      <rect x="160" y="38" width="28" height="92" rx="5" fill="#22D3EE" opacity="0.8"/>
+      <rect x="200" y="14" width="28" height="116" rx="5" fill="#10B981" opacity="0.9"/>
+      <rect x="240" y="22" width="28" height="108" rx="5" fill="#A78BFA" opacity="0.95"/>
+    </g>
+    <path d="M 38 112 L 78 90 L 118 102 L 158 70 L 198 80 L 238 56 L 278 64" fill="none" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="238" cy="56" r="5" fill="#10B981"><animate attributeName="r" values="4;7;4" dur="2s" repeatCount="indefinite"/></circle>
+    <line x1="18" y1="192" x2="298" y2="192" stroke="#1E293B"/>
+    <text x="18" y="216" class="p3-mono" font-size="10.5" fill="#94A3B8">REAL-TIME INSIGHTS · SCALABLE API</text>
+
+  </g>
+</svg>
