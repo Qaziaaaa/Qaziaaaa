@@ -17,7 +17,7 @@
   <a href="https://wa.me/923141935787"><img src="https://img.shields.io/badge/WhatsApp-Connect-0E7490?style=for-the-badge&labelColor=0B1120&logoColor=22D3EE&logo=whatsapp" alt="WhatsApp"></a>
 </p>
 
-<img src="./assets/profile/title-about.svg" width="100%" alt="01 About — Hello, I'm Qazi.">
+<img src="./assets/profile/title-about.svg" width="100%" alt="01 About — Hello, I'm Qazi .">
 <img src="./assets/profile/about-card.svg" width="100%" alt="About Qazi Farhan Ahmad — Web and Agentic AI Engineer">
 
 <img src="./assets/profile/title-work.svg" width="100%" alt="02 Selected Work — Products, built to ship.">
